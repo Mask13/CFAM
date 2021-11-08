@@ -2,7 +2,7 @@ import random
 
 
 class Barbarian:
-    def __init__(self, level):
+    def __init__(self, level, name):
         hps = {1: 12, 2: 19, 3: 26, 4: 33, 5: 40}
         prof = {1: 2, 2: 2, 3: 2, 4: 2, 5: 3}
         rage = {1: 2, 2: 2, 3: 2, 4: 2, 5: 2}
@@ -24,14 +24,15 @@ class Barbarian:
         self.rageTimer = 10
         self.disadvantage = False
         self.initiative = random.randrange(1, 21)
+        self.name = name
 
     def attack(self):
         if self.reckless:
             if self.hp > (self.hpMax * .5):
                 self.disadvantage = True
-                print("Reckless attack")
+                print(self.name + " reckless attacks")
                 return max((random.randrange(1, 21) + self.prof), (random.randrange(1, 21) + self.prof))
-        print("Normal attack")
+        print(self.name + " normal attacks")
         return random.randrange(1, 21) + self.prof
 
     def damage(self):
@@ -51,6 +52,7 @@ class Barbarian:
                 self.rageCount -= 1
                 self.rage = True
         if self.disadvantage:
+            print(self.name + " is no longer disadvantaged")
             self.disadvantage = False
 
     def takeDamage(self, damage):
