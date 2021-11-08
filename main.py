@@ -9,6 +9,7 @@ def damageEnemey(enemy, amount):
 
 def heal(player, amount):
     players[player].heal(amount)
+    print(players[player].getHp())
 
 #make party
 player1 = Player.Player(20,1,14,"player1")
@@ -17,9 +18,9 @@ player3 = Player.Player(40,3,16,"player3")
 players = [player1, player2, player3]
 
 #make enemy party
-enemy1 = Barbarian.Barbarian(1)
-enemy2 = Barbarian.Barbarian(2)
-enemy3 = Barbarian.Barbarian(2)
+enemy1 = Barbarian.Barbarian(1, "barb 1")
+enemy2 = Barbarian.Barbarian(2, "barb 2")
+enemy3 = Barbarian.Barbarian(2, "barb 3")
 enemies = [enemy1, enemy2, enemy3]
 
 #start game
