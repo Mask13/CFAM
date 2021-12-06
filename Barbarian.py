@@ -25,8 +25,14 @@ class Barbarian:
         self.disadvantage = False
         self.initiative = random.randrange(1, 21)
         self.name = name
+        self.engaged = False
+        self.aid = False
+
+    def ifattack(self, players, enemies):
+        return True
 
     def attack(self):
+        self.engaged = True
         if self.reckless:
             if self.hp > (self.hpMax * .5):
                 self.disadvantage = True
@@ -40,6 +46,8 @@ class Barbarian:
             return random.randrange(1, 9) + self.rageDam
         else:
             return random.randrange(1, 9)
+    def damageMax(self):
+        return 9 + self.rageDam
 
     def StartTurn(self):
         if self.rage:
@@ -66,3 +74,20 @@ class Barbarian:
 
     def getHp(self):
         return self.hp
+
+    def setAid(self, heal):
+        self.hp = self.hp + heal
+        self.aid = True
+        self.hpMax = self.hpMax + heal
+
+    def isAid(self):
+        return self.aid
+
+    def heal(self, amount):
+        self.hp += amount
+
+    def getMaxAttacks(self):
+        return self.attacks
+
+    def getName(self):
+        return self.name
