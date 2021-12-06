@@ -27,10 +27,17 @@ class Barbarian:
         self.name = name
         self.engaged = False
         self.aid = False
+        self.ACBuff = False
 
     def ifattack(self, players, enemies):
+        if(self.hp < (self.hpMax *.5)):
+            print(self.name + " disengages into cover, AC + 2")
+            self.ac = self.ac + 2
+            return False
         return True
 
+    def canHeal(self):
+        return False
     def attack(self):
         self.engaged = True
         if self.reckless:
@@ -50,6 +57,10 @@ class Barbarian:
         return 9 + self.rageDam
 
     def StartTurn(self):
+        if self.ACBuff:
+            print(self.name + " is no longer hidden")
+            self.ACBuff = False
+            self.ac = self.ac + 2
         if self.rage:
             self.rageTimer -= 1
             if self.rageTimer == 0:

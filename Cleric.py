@@ -29,6 +29,8 @@ class Cleric:
                 return False
         return True
 
+    def canHeal(self):
+        return True
     def giveHeal(self, enemies):
         mostHurt = enemies[0]
         for enemy in enemies:
@@ -41,9 +43,9 @@ class Cleric:
             mostHurt.heal(healAmount)
             if mostHurt.getHp() > mostHurt.hpMax:
                 mostHurt.hp = mostHurt.hpMax
-                print(self.getName()  + " healed " + mostHurt.getName() + " for " + str(healAmount) + " New HP (maxed): " + str(enemy.getHp()))
+                print(self.getName()  + " healed " + mostHurt.getName() + " for " + str(healAmount) + " New HP (maxed): " + str(mostHurt.getHp()))
             else:
-                print(self.getName()  + " healed " + mostHurt.getName() + " for " + str(healAmount) + " New HP: " + str(enemy.getHp()))
+                print(self.getName()  + " healed " + mostHurt.getName() + " for " + str(healAmount) + " New HP: " + str(mostHurt.getHp()))
         return enemies
 
     def Aid(self, mostHurt, enemies):

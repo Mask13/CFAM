@@ -103,6 +103,7 @@ while True:
                         else:
                             print("Missed " + maxPlayer.getName() +"!")
                     else:
-                        #who to heal
-                        currTurn.giveHeal(enemies)
+                        if(currTurn.canHeal()):
+                            #who to heal
+                            currTurn.giveHeal(enemies)
                     actions = actions - 1
