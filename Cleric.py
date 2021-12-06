@@ -18,7 +18,7 @@ class Cleric:
         self.initiative = random.randrange(1, 21)
         self.name = name
         self.engaged = False
-        self.aid = False
+        self.aid = True
         self.smites = 3
 
     def ifattack(self, players, enemies):
