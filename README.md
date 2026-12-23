@@ -6,35 +6,129 @@ This project transforms the original `CFAM` prototype (archived in `legacy/`) in
 
 The core D&D 5e game engine, API server, and tabletop UI in this repository are based on **[`furlat/dnd_engine`](https://github.com/furlat/dnd_engine)** by **Cynde** (licensed under the [MIT License](LICENSE)).
 
-## Quickstart: Running the Humblewood Gemini DM
+## Setup After Downloading
 
-1. **Install backend dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Configure Gemini (`.env`):**
-   Copy [`.env.example`](.env.example) to `.env` and add your API key from Google AI Studio:
-   ```bash
-   cp .env.example .env
-   ```
-   Key options:
-   - `GEMINI_API_KEY`: your Gemini Developer API key (or enter it in the UI key icon for session-only memory).
-   - `GEMINI_MODEL`: defaults to `gemini-4-hydrogen` (fast & efficient). Alternatives: `gemini-3.5-flash-lite` (lowest cost) or `gemini-helium`.
-   - `GEMINI_THINKING_LEVEL`: defaults to `low` (use `minimal` for `gemini-3.5-flash-lite` to minimize token usage).
-3. **Start the FastAPI backend:**
-   ```bash
-   python app/run_server.py
-   ```
-4. **Start the React/Vite UI:**
-   ```bash
-   cd ui
-   npm install
-   npm start
-   ```
-5. **Re-run Humblewood ingestion (optional):**
-   ```bash
-   python scripts/ingest_humblewood.py --source /path/to/HumblewoodMaster-V1.04
-   ```
+### Prerequisites
+- **Python 3.10+** (tested with Python 3.12)
+- **Node.js 18+** (tested with Node.js 22) and **npm**
+- A **Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
+
+### 1. Get the Project
+If you downloaded a ZIP from GitHub, extract it and open a terminal inside the folder. If using git:
+```bash
+git clone https://github.com/Mask13/CFAM.git
+cd CFAM
+```
+
+### 2. Set Up the Python Backend
+Create a virtual environment (recommended) and install dependencies:
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3. Configure Your Gemini API Key (`.env`)
+Copy [`.env.example`](.env.example) to `.env`:
+```bash
+cp .env.example .env             # Windows: copy .env.example .env
+```
+Open `.env` and fill in your key:
+```env
+GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-4-hydrogen
+GEMINI_THINKING_LEVEL=low
+GEMINI_MAX_OUTPUT_TOKENS=1024
+GEMINI_MAX_HISTORY_MESSAGES=24
+```
+- `GEMINI_MODEL`: defaults to `gemini-4-hydrogen` (fast and efficient). You can switch to `gemini-3.5-flash-lite` (lowest cost) or `gemini-helium`.
+- `GEMINI_THINKING_LEVEL`: `low` (or `minimal` with `gemini-3.5-flash-lite`) keeps credit usage down.
+- Alternatively, you can leave `GEMINI_API_KEY` blank in `.env` and paste your key into the **key icon** inside the app (stored in memory for the current session only).
+- **Never commit `.env`** — it is already listed in [`.gitignore`](.gitignore).
+
+### 4. Install Frontend Dependencies
+```bash
+cd ui
+npm install
+cd ..
+```
+
+> **Note:** The parsed Humblewood data (`data/humblewood/`) and rendered visual assets (`ui/public/humblewood/`) are already included in the repository. Only re-run the ingestion script if you want to regenerate them from your own `HumblewoodMaster-V1.04` archive:
+> ```bash
+> python scripts/ingest_humblewood.py --source /path/to/HumblewoodMaster-V1.04
+> ```
+
+---
+
+## Running the App
+
+You need **two terminals** running at the same time (one for the backend API, one for the web UI).
+
+**Terminal 1 — FastAPI Backend** (from the repo root, with `.venv` active):
+```bash
+python app/run_server.py
+```
+- API server: `http://localhost:8000`
+- Interactive API docs (Swagger): `http://localhost:8000/docs`
+
+**Terminal 2 — React / Vite Frontend:**
+```bash
+cd ui
+npm start
+```
+- Open **`http://localhost:3000`** in your browser.
+
+---
+
+## How to Use the App
+
+When the app opens, you'll see the **Battlemap Canvas** in the center, the collapsible **Character Sheet** on the left, the **Event Queue** on the right, and the **Humblewood Gemini DM** drawer docked beside it.
+
+### 1. Configure the DM Panel
+- **Model Selector:** Switch anytime between `Gemini 4 Hydrogen`, `Gemini 3.5 Flash-Lite` (lowest cost), and `Gemini Helium`.
+- **API Key (optional):** If `.env` isn't set, click the **key icon** in the top-right of the DM drawer to enter your Gemini API key for the session.
+- **Token Counter:** The `Tokens: X` chip tracks cumulative prompt + output token usage for the session.
+
+### 2. Start a Humblewood Campaign
+In the **DM Chat** tab:
+1. Enter your **Hero** name (default `Pip`).
+2. Choose one of the **10 Humblewood races** (Corvum, Gallus, Luma, Raptor, Strig, Cervan, Hedge, Jerbeen, Mapach, Vulpin).
+3. Choose a **Class** (Fighter, Ranger, Rogue, Cleric, Bard, Wizard, Barbarian, Druid).
+4. Click **Start Part 1: Meadowfen** to create your hero on the battlemap and start the session (if your API key is configured, Gemini gives an opening narration grounded in the adventure module).
+
+### 3. Play in the DM Chat
+- Type free-form actions (e.g., *"I talk to the shopkeeper about the forest fires"* or *"I stealth toward the bandit camp"*) or click quick-action chips (**Look around**, **Check party status**, **Roll Perception**).
+- The DM automatically calls the Python 5e rules engine instead of inventing stats or rolls. Click the **`N tool call(s)`** chip under any DM message to inspect the exact dice rolls, skill checks, saving throws, attacks, lore lookups, or creatures spawned.
+- **Active Scene Preview:** The thumbnail at the top of the chat shows the current map, battlemap, or animated spell GIF. Click it to open a full-screen view.
+
+### 4. Browse Visuals & Spawn Creatures
+Switch to the **Visuals & Spawn** tab inside the DM drawer:
+- **Spawn Humblewood Creature / NPC:** Pick any of the **13 Bestiary monsters** (e.g., `Ashsnake`, `Aspect of Fire`, `Emberbat`) or **33 NPCs** (e.g., `Birdfolk Guard`, `Cervan Bandit General`), set `X` / `Y` coordinates, and click **Spawn on Map** to add it straight to the live battlemap.
+- **Visual Gallery:** Browse and full-screen preview all **4 Region/City Maps**, **7 Battlemaps**, and **10 Animated Spell GIFs**.
+
+### 5. Use the Tabletop Panels
+- **Battlemap Canvas (center):** Pan/inspect the isometric grid, select tokens, move entities, and trigger combat.
+- **Character Sheet (left):** Toggle open to view ability scores, AC, HP, equipment, skills, saving throws, and active conditions for the selected entity.
+- **Event Queue (right):** Collapse or expand to inspect the underlying engine event log and filter events by entity.
+
+---
+
+## Running Tests & Building
+
+```bash
+# Backend & ingestion tests (from repo root)
+pytest -v
+
+# Frontend production build check
+cd ui
+npm run build
+```
+
+## Troubleshooting
+
+- **"DM API unreachable" in the UI:** Make sure Terminal 1 (`python app/run_server.py`) is running on `http://localhost:8000`.
+- **"GEMINI_API_KEY is not configured":** Add your key to `.env` and restart the backend, or paste it into the key icon inside the DM drawer.
+- **Port already in use:** Stop any existing process on port `8000` (backend) or `3000` (frontend) before starting again.
 
 ---
 
