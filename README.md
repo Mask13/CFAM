@@ -8,6 +8,16 @@ The core D&D 5e game engine, API server, and tabletop UI in this repository are 
 
 ## Setup After Downloading
 
+### One-Click Setup & Launch (Windows)
+After downloading and extracting (or cloning) the repo, double-click **[`start_humblewood.bat`](start_humblewood.bat)**. It will automatically:
+1. Check that Python 3.10+ and Node.js 18+ are installed.
+2. Create `.venv` and install backend dependencies (`requirements.txt`).
+3. Create `.env` from `.env.example` if missing (add your `GEMINI_API_KEY` there to persist it, or use the key icon inside the app).
+4. Install frontend dependencies (`ui/node_modules`).
+5. Launch both the FastAPI backend and React/Vite UI in separate windows and open **`http://localhost:3000`** in your browser.
+
+To stop the app, close the **CFAM Backend** and **CFAM Frontend** windows. If you prefer manual setup (or are on macOS/Linux), follow the steps below.
+
 ### Prerequisites
 - **Python 3.10+** (tested with Python 3.12)
 - **Node.js 18+** (tested with Node.js 22) and **npm**
