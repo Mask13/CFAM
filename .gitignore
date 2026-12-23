@@ -1,4 +1,13 @@
 
-__pycache__/Player.cpython-39.pyc
-__pycache__/Barbarian.cpython-39.pyc
-__pycache__/Cleric.cpython-39.pyc
+dnd.egg-info/PKG-INFO
+*.pyc
+/build
+/dnd.egg-info
+.vscode/settings.json
+dnd.egg-info/SOURCES.txt
+/.venv
+
+/ui/node_modules
+/ui/public/assets/entities
+*.mp3
+/ui/public/assets/effects
