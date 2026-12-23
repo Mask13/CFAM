@@ -6,13 +6,13 @@
       "file": "/humblewood/maps/Alderheart-Map.png"
     },
     {
-      "id": "theavium",
-      "name": "TheAvium",
+      "id": "the_avium",
+      "name": "The Avium",
       "file": "/humblewood/maps/TheAvium-Map.png"
     },
     {
-      "id": "winnowingreach",
-      "name": "WinnowingReach",
+      "id": "winnowing_reach",
+      "name": "Winnowing Reach",
       "file": "/humblewood/maps/WinnowingReach-Map.png"
     },
     {
@@ -23,38 +23,38 @@
   ],
   "battlemaps": [
     {
-      "id": "banditcamp",
+      "id": "bandit_camp",
       "name": "Bandit Camp",
       "file": "/humblewood/battlemaps/BanditCamp.png"
     },
     {
-      "id": "elizasemporium",
-      "name": "Elizas Emporium",
+      "id": "elizas_emporium",
+      "name": "Eliza's Emporium",
       "file": "/humblewood/battlemaps/ElizasEmporium.png"
     },
     {
-      "id": "innerkeep",
+      "id": "inner_keep",
       "name": "Inner Keep",
       "file": "/humblewood/battlemaps/InnerKeep.png"
     },
     {
-      "id": "mokkdencaverns",
+      "id": "mokkden_caverns",
       "name": "Mokkden Caverns",
       "file": "/humblewood/battlemaps/MokkdenCaverns.png"
     },
     {
-      "id": "scorchedgrove",
+      "id": "scorched_grove",
       "name": "Scorched Grove",
       "file": "/humblewood/battlemaps/ScorchedGrove.png"
     },
     {
-      "id": "secretlaboratory",
+      "id": "secret_laboratory",
       "name": "Secret Laboratory",
       "file": "/humblewood/battlemaps/SecretLaboratory.png"
     },
     {
-      "id": "susanshut",
-      "name": "Susans Hut",
+      "id": "susans_hut",
+      "name": "Susan's Hut",
       "file": "/humblewood/battlemaps/SusansHut.png"
     }
   ],
@@ -76,7 +76,7 @@
     },
     {
       "id": "globeoftwilight",
-      "name": "Globeof Twilight",
+      "name": "Globe of Twilight",
       "file": "/humblewood/gifs/GlobeofTwilight.gif"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "id": "invoketheamaranthine",
-      "name": "Invokethe Amaranthine",
+      "name": "Invoke the Amaranthine",
       "file": "/humblewood/gifs/InvoketheAmaranthine.gif"
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "id": "veilofdusk",
-      "name": "Veilof Dusk",
+      "name": "Veil of Dusk",
       "file": "/humblewood/gifs/VeilofDusk.gif"
     }
   ],

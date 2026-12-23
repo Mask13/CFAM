@@ -19,18 +19,25 @@ from app.api.routes.entities import router as entities_router
 from app.api.routes.equipment import router as equipment_router
 from app.api.routes.events import router as events_router
 from app.api.routes.tiles import router as tiles_router
+from app.api.routes.dm import router as dm_router
+from app.api.routes.humblewood import router as humblewood_router
 
 # Create FastAPI application
 app = FastAPI(
-    title="DnD Engine API", 
-    description="API for accessing the DnD Engine entity registry",
-    version="0.1.0"
+    title="CFAM — Humblewood DnD Engine API",
+    description="API for the Humblewood D&D 5e engine and Gemini AI Dungeon Master",
+    version="0.2.0"
 )
 
 # Configure CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # React app origin
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -41,6 +48,8 @@ app.include_router(entities_router, prefix="/api")
 app.include_router(equipment_router, prefix="/api")
 app.include_router(events_router, prefix="/api")
 app.include_router(tiles_router, prefix="/api")
+app.include_router(dm_router, prefix="/api")
+app.include_router(humblewood_router, prefix="/api")
 
 # Initialize test entities
 @app.on_event("startup")

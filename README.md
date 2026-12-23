@@ -6,6 +6,36 @@ This project transforms the original `CFAM` prototype (archived in `legacy/`) in
 
 The core D&D 5e game engine, API server, and tabletop UI in this repository are based on **[`furlat/dnd_engine`](https://github.com/furlat/dnd_engine)** by **Cynde** (licensed under the [MIT License](LICENSE)).
 
+## Quickstart: Running the Humblewood Gemini DM
+
+1. **Install backend dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Configure Gemini (`.env`):**
+   Copy [`.env.example`](.env.example) to `.env` and add your API key from Google AI Studio:
+   ```bash
+   cp .env.example .env
+   ```
+   Key options:
+   - `GEMINI_API_KEY`: your Gemini Developer API key (or enter it in the UI key icon for session-only memory).
+   - `GEMINI_MODEL`: defaults to `gemini-4-hydrogen` (fast & efficient). Alternatives: `gemini-3.5-flash-lite` (lowest cost) or `gemini-helium`.
+   - `GEMINI_THINKING_LEVEL`: defaults to `low` (use `minimal` for `gemini-3.5-flash-lite` to minimize token usage).
+3. **Start the FastAPI backend:**
+   ```bash
+   python app/run_server.py
+   ```
+4. **Start the React/Vite UI:**
+   ```bash
+   cd ui
+   npm install
+   npm start
+   ```
+5. **Re-run Humblewood ingestion (optional):**
+   ```bash
+   python scripts/ingest_humblewood.py --source /path/to/HumblewoodMaster-V1.04
+   ```
+
 ---
 
 # D&D 5e Game Engine Architecture Guide (from `furlat/dnd_engine`)

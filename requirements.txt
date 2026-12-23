@@ -3,3 +3,8 @@ pytest
 fastapi
 requests
 uvicorn
+httpx
+google-genai>=1.56.0
+python-dotenv
+pymupdf
+pillow

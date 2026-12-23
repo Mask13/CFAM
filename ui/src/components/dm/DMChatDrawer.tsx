@@ -1,0 +1,816 @@
+import * as React from 'react';
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Collapse,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  FormControl,
+  IconButton,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Popover,
+  Select,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Tooltip,
+  Typography,
+} from '@mui/material';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import CloseIcon from '@mui/icons-material/Close';
+import KeyIcon from '@mui/icons-material/Key';
+import SendIcon from '@mui/icons-material/Send';
+import { useSnapshot } from 'valtio';
+
+import {
+  DMMessage,
+  DMStatus,
+  DMToolEvent,
+  HumblewoodCompendium,
+  HumblewoodManifest,
+  SceneAsset,
+  fetchDMSession,
+  fetchDMStatus,
+  fetchHumblewoodCompendium,
+  fetchHumblewoodManifest,
+  sendDMMessage,
+  spawnHumblewoodCreature,
+  startDMSession,
+  updateDMConfig,
+} from '../../api/dmApi';
+import { battlemapActions } from '../../store';
+import { eventQueueStore } from '../../store/eventQueueStore';
+
+const DRAWER_WIDTH = 410;
+const EVENTQ_OPEN_WIDTH = 350;
+const EVENTQ_COLLAPSED_WIDTH = 40;
+
+const HUMBLEWOOD_CLASSES = [
+  'Fighter',
+  'Ranger',
+  'Rogue',
+  'Cleric',
+  'Bard',
+  'Wizard',
+  'Barbarian',
+  'Druid',
+];
+
+const QUICK_PROMPTS = [
+  'Look around',
+  'Check party status',
+  'Roll Perception',
+];
+
+const ToolActivityList: React.FC<{ events: DMToolEvent[] }> = ({ events }) => {
+  const [open, setOpen] = React.useState(false);
+  if (!events || events.length === 0) return null;
+  return (
+    <Box sx={{ mt: 0.75 }}>
+      <Chip
+        size="small"
+        variant="outlined"
+        label={`${events.length} tool call${events.length > 1 ? 's' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        sx={{ height: 20, fontSize: 11, cursor: 'pointer' }}
+      />
+      <Collapse in={open}>
+        <Stack spacing={0.5} sx={{ mt: 0.5 }}>
+          {events.map((ev, idx) => (
+            <Box
+              key={idx}
+              sx={{
+                p: 0.75,
+                borderRadius: 1,
+                bgcolor: 'rgba(255,255,255,0.05)',
+                fontSize: 11,
+                fontFamily: 'monospace',
+                wordBreak: 'break-word',
+              }}
+            >
+              <strong>{ev.tool}</strong>({JSON.stringify(ev.args)}) →{' '}
+              {JSON.stringify(ev.result).slice(0, 260)}
+            </Box>
+          ))}
+        </Stack>
+      </Collapse>
+    </Box>
+  );
+};
+
+export const DMChatDrawer: React.FC = () => {
+  const eventQSnap = useSnapshot(eventQueueStore);
+  const rightOffset = eventQSnap.isCollapsed ? EVENTQ_COLLAPSED_WIDTH : EVENTQ_OPEN_WIDTH;
+
+  const [isOpen, setIsOpen] = React.useState(true);
+  const [tab, setTab] = React.useState(0);
+  const [visualTab, setVisualTab] = React.useState(0);
+
+  const [status, setStatus] = React.useState<DMStatus | null>(null);
+  const [messages, setMessages] = React.useState<DMMessage[]>([]);
+  const [activeScene, setActiveScene] = React.useState<SceneAsset>({
+    type: 'map',
+    id: 'world',
+    name: 'World',
+    file: '/humblewood/maps/World-Map.png',
+  });
+  const [activeGif, setActiveGif] = React.useState<SceneAsset | null>(null);
+  const [manifest, setManifest] = React.useState<HumblewoodManifest | null>(null);
+  const [compendium, setCompendium] = React.useState<HumblewoodCompendium | null>(null);
+
+  const [input, setInput] = React.useState('');
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [lightboxAsset, setLightboxAsset] = React.useState<SceneAsset | null>(null);
+
+  // Campaign starter controls
+  const [heroName, setHeroName] = React.useState('Pip');
+  const [heroRace, setHeroRace] = React.useState('Corvum');
+  const [heroClass, setHeroClass] = React.useState('Ranger');
+
+  // Spawner controls
+  const [selectedCreature, setSelectedCreature] = React.useState('Ashsnake');
+  const [spawnX, setSpawnX] = React.useState(16);
+  const [spawnY, setSpawnY] = React.useState(10);
+
+  // API key popover
+  const [keyAnchor, setKeyAnchor] = React.useState<HTMLElement | null>(null);
+  const [apiKeyDraft, setApiKeyDraft] = React.useState('');
+
+  const bottomRef = React.useRef<HTMLDivElement | null>(null);
+
+  const refreshBattlemap = React.useCallback(async () => {
+    try {
+      await Promise.all([
+        battlemapActions.fetchGridSnapshot(),
+        battlemapActions.fetchEntitySummaries(),
+      ]);
+    } catch {
+      // Non-fatal if canvas polling handles it
+    }
+  }, []);
+
+  React.useEffect(() => {
+    let active = true;
+    const load = async () => {
+      try {
+        const [st, sess, mf, comp] = await Promise.all([
+          fetchDMStatus(),
+          fetchDMSession(),
+          fetchHumblewoodManifest(),
+          fetchHumblewoodCompendium(),
+        ]);
+        if (!active) return;
+        setStatus(st);
+        setMessages(sess.messages || []);
+        if (sess.active_scene) setActiveScene(sess.active_scene);
+        setActiveGif(sess.active_spell_gif || null);
+        setManifest(mf);
+        setCompendium(comp);
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? `DM API unreachable: ${err.message}`
+              : 'Failed to connect to DM backend'
+          );
+        }
+      }
+    };
+    load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
+
+  const handleModelChange = async (newModel: string) => {
+    try {
+      const updated = await updateDMConfig({ model: newModel });
+      setStatus(updated);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to change model');
+    }
+  };
+
+  const handleSaveApiKey = async () => {
+    try {
+      const updated = await updateDMConfig({ api_key: apiKeyDraft });
+      setStatus(updated);
+      setApiKeyDraft('');
+      setKeyAnchor(null);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to set API key');
+    }
+  };
+
+  const handleStartCampaign = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await startDMSession({
+        hero_name: heroName.trim() || 'Pip',
+        hero_race: heroRace,
+        hero_class: heroClass,
+        adventure_part: 1,
+        location: 'Meadowfen',
+        clear_test_entities: false,
+        opening_narration: Boolean(status?.configured),
+      });
+      setMessages(res.session.messages || []);
+      setActiveScene(res.session.active_scene || activeScene);
+      setActiveGif(res.session.active_spell_gif || null);
+      const st = await fetchDMStatus();
+      setStatus(st);
+      await refreshBattlemap();
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      setError(detail || (err instanceof Error ? err.message : 'Failed to start campaign'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSend = async (promptOverride?: string) => {
+    const text = (promptOverride ?? input).trim();
+    if (!text || loading) return;
+    if (!promptOverride) setInput('');
+    setError(null);
+
+    const optimistic: DMMessage = {
+      role: 'user',
+      text,
+      tool_events: [],
+      timestamp: new Date().toISOString(),
+    };
+    setMessages((prev) => [...prev, optimistic]);
+    setLoading(true);
+
+    try {
+      const res = await sendDMMessage(text, status?.model);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: res.reply,
+          tool_events: res.tool_events || [],
+          scene: res.active_scene,
+          timestamp: new Date().toISOString(),
+        },
+      ]);
+      if (res.active_scene) setActiveScene(res.active_scene);
+      if (res.active_spell_gif) setActiveGif(res.active_spell_gif);
+      setStatus((prev) => (prev ? { ...prev, usage: res.usage, model: res.model } : prev));
+      const mutated = (res.tool_events || []).some((e) =>
+        ['spawn_creature', 'resolve_attack', 'adjust_entity_hp'].includes(e.tool)
+      );
+      if (mutated) {
+        await refreshBattlemap();
+      }
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      setError(detail || (err instanceof Error ? err.message : 'DM request failed'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSpawn = async () => {
+    if (!selectedCreature) return;
+    setError(null);
+    try {
+      await spawnHumblewoodCreature({
+        creature_name: selectedCreature,
+        x: spawnX,
+        y: spawnY,
+      });
+      await refreshBattlemap();
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      setError(detail || 'Failed to spawn creature');
+    }
+  };
+
+  const allCreatures = React.useMemo(() => {
+    if (!compendium) return [];
+    return [
+      ...compendium.bestiary.map((c) => ({ ...c, group: 'Bestiary' })),
+      ...compendium.npcs.map((c) => ({ ...c, group: 'NPC' })),
+    ];
+  }, [compendium]);
+
+  const galleryAssets: SceneAsset[] = React.useMemo(() => {
+    if (!manifest) return [];
+    if (visualTab === 0) {
+      return manifest.maps.map((m) => ({ type: 'map', ...m }));
+    }
+    if (visualTab === 1) {
+      return manifest.battlemaps.map((b) => ({ type: 'battlemap', ...b }));
+    }
+    return manifest.gifs.map((g) => ({ type: 'gif', ...g }));
+  }, [manifest, visualTab]);
+
+  return (
+    <>
+      <Box
+        sx={{
+          position: 'fixed',
+          top: 64,
+          right: `${rightOffset}px`,
+          height: 'calc(100vh - 64px)',
+          width: isOpen ? `${DRAWER_WIDTH}px` : '0px',
+          transition: 'right 0.3s ease-in-out, width 0.25s ease-in-out',
+          zIndex: 1150,
+          display: 'flex',
+        }}
+      >
+        {/* Collapse / Open handle */}
+        <Paper
+          onClick={() => setIsOpen((v) => !v)}
+          sx={{
+            position: 'absolute',
+            left: -38,
+            top: '22%',
+            width: 38,
+            height: 92,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            borderTopLeftRadius: 8,
+            borderBottomLeftRadius: 8,
+            border: 1,
+            borderRight: 0,
+            borderColor: 'divider',
+            bgcolor: '#121212',
+          }}
+        >
+          <Tooltip title={isOpen ? 'Hide Gemini DM' : 'Open Gemini DM'} placement="left">
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <AutoAwesomeIcon fontSize="small" color="primary" />
+              {isOpen ? <ChevronRightIcon fontSize="small" /> : <ChevronLeftIcon fontSize="small" />}
+            </Box>
+          </Tooltip>
+        </Paper>
+
+        {isOpen && (
+          <Paper
+            elevation={4}
+            sx={{
+              width: DRAWER_WIDTH,
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              borderLeft: 1,
+              borderColor: 'divider',
+              bgcolor: '#0d0f12',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Header */}
+            <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+                <AutoAwesomeIcon fontSize="small" sx={{ color: '#ffb74d' }} />
+                <Typography variant="subtitle1" fontWeight={700} sx={{ flexGrow: 1 }}>
+                  Humblewood Gemini DM
+                </Typography>
+                <Chip
+                  size="small"
+                  label={`Tokens: ${status?.usage?.total_tokens ?? 0}`}
+                  sx={{ fontSize: 11, height: 22 }}
+                />
+                <Tooltip title="Set Gemini API Key (session memory only)">
+                  <IconButton
+                    size="small"
+                    color={status?.configured ? 'success' : 'warning'}
+                    onClick={(e) => setKeyAnchor(e.currentTarget)}
+                  >
+                    <KeyIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              </Box>
+
+              <FormControl fullWidth size="small">
+                <InputLabel>Gemini Model</InputLabel>
+                <Select
+                  label="Gemini Model"
+                  value={status?.model || 'gemini-4-hydrogen'}
+                  onChange={(e) => handleModelChange(String(e.target.value))}
+                >
+                  {(
+                    status?.supported_models || [
+                      {
+                        id: 'gemini-4-hydrogen',
+                        label: 'Gemini 4 Hydrogen (Recommended)',
+                        default_thinking_level: 'low',
+                      },
+                      {
+                        id: 'gemini-3.5-flash-lite',
+                        label: 'Gemini 3.5 Flash-Lite (Lowest cost)',
+                        default_thinking_level: 'minimal',
+                      },
+                      {
+                        id: 'gemini-helium',
+                        label: 'Gemini Helium (Hydrogen successor)',
+                        default_thinking_level: 'low',
+                      },
+                    ]
+                  ).map((m) => (
+                    <MenuItem key={m.id} value={m.id}>
+                      {m.label}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+
+              {!status?.configured && (
+                <Alert severity="info" sx={{ mt: 1, py: 0.25, fontSize: 12 }}>
+                  Add <code>GEMINI_API_KEY</code> to <code>.env</code> or click the key icon to chat.
+                </Alert>
+              )}
+              {error && (
+                <Alert
+                  severity="error"
+                  onClose={() => setError(null)}
+                  sx={{ mt: 1, py: 0.25, fontSize: 12 }}
+                >
+                  {error}
+                </Alert>
+              )}
+            </Box>
+
+            <Tabs
+              value={tab}
+              onChange={(_, v) => setTab(v)}
+              variant="fullWidth"
+              sx={{ borderBottom: 1, borderColor: 'divider', minHeight: 38 }}
+            >
+              <Tab label="DM Chat" sx={{ minHeight: 38, py: 0.5 }} />
+              <Tab label="Visuals & Spawn" sx={{ minHeight: 38, py: 0.5 }} />
+            </Tabs>
+
+            {tab === 0 ? (
+              <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
+                {/* Active scene card */}
+                <Box
+                  sx={{
+                    px: 1.5,
+                    py: 1,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1.25,
+                    borderBottom: 1,
+                    borderColor: 'divider',
+                    bgcolor: 'rgba(255,255,255,0.02)',
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={activeScene.file}
+                    alt={activeScene.name}
+                    onClick={() => setLightboxAsset(activeScene)}
+                    sx={{
+                      width: 68,
+                      height: 46,
+                      objectFit: 'cover',
+                      borderRadius: 1,
+                      cursor: 'pointer',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                    }}
+                  />
+                  <Box sx={{ flex: 1, minWidth: 0 }}>
+                    <Typography variant="caption" color="text.secondary" display="block">
+                      Active Scene ({activeScene.type})
+                    </Typography>
+                    <Typography variant="body2" noWrap fontWeight={600}>
+                      {activeScene.name}
+                    </Typography>
+                  </Box>
+                  {activeGif && (
+                    <Tooltip title={`View spell GIF: ${activeGif.name}`}>
+                      <Box
+                        component="img"
+                        src={activeGif.file}
+                        alt={activeGif.name}
+                        onClick={() => setLightboxAsset(activeGif)}
+                        sx={{
+                          width: 44,
+                          height: 44,
+                          objectFit: 'cover',
+                          borderRadius: 1,
+                          cursor: 'pointer',
+                          border: '1px solid #ffb74d',
+                        }}
+                      />
+                    </Tooltip>
+                  )}
+                </Box>
+
+                {/* Quick-start Humblewood bar */}
+                <Box sx={{ px: 1.5, py: 1, borderBottom: 1, borderColor: 'divider' }}>
+                  <Stack direction="row" spacing={0.75} sx={{ mb: 0.75 }}>
+                    <TextField
+                      size="small"
+                      label="Hero"
+                      value={heroName}
+                      onChange={(e) => setHeroName(e.target.value)}
+                      sx={{ flex: 1 }}
+                    />
+                    <FormControl size="small" sx={{ width: 105 }}>
+                      <InputLabel>Race</InputLabel>
+                      <Select
+                        label="Race"
+                        value={heroRace}
+                        onChange={(e) => setHeroRace(String(e.target.value))}
+                      >
+                        {(compendium?.races || [{ id: 'corvum', name: 'Corvum' }]).map((r) => (
+                          <MenuItem key={r.id} value={r.name}>
+                            {r.name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                    <FormControl size="small" sx={{ width: 96 }}>
+                      <InputLabel>Class</InputLabel>
+                      <Select
+                        label="Class"
+                        value={heroClass}
+                        onChange={(e) => setHeroClass(String(e.target.value))}
+                      >
+                        {HUMBLEWOOD_CLASSES.map((c) => (
+                          <MenuItem key={c} value={c}>
+                            {c}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Stack>
+                  <Button
+                    fullWidth
+                    size="small"
+                    variant="outlined"
+                    onClick={handleStartCampaign}
+                    disabled={loading}
+                  >
+                    Start Part 1: Meadowfen
+                  </Button>
+                </Box>
+
+                {/* Chat transcript */}
+                <Box sx={{ flex: 1, overflowY: 'auto', p: 1.5 }}>
+                  <Stack spacing={1.25}>
+                    {messages.length === 0 && (
+                      <Typography variant="body2" color="text.secondary">
+                        Click <strong>Start Part 1: Meadowfen</strong> or send a message below to
+                        begin your Humblewood adventure.
+                      </Typography>
+                    )}
+                    {messages.map((m, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
+                          maxWidth: '92%',
+                          p: 1.25,
+                          borderRadius: 2,
+                          bgcolor:
+                            m.role === 'user' ? 'rgba(66,165,245,0.2)' : 'rgba(255,255,255,0.06)',
+                          border: '1px solid',
+                          borderColor:
+                            m.role === 'user'
+                              ? 'rgba(66,165,245,0.4)'
+                              : 'rgba(255,255,255,0.1)',
+                        }}
+                      >
+                        <Typography
+                          variant="caption"
+                          color={m.role === 'user' ? 'primary.light' : '#ffb74d'}
+                          fontWeight={700}
+                          display="block"
+                          sx={{ mb: 0.25 }}
+                        >
+                          {m.role === 'user' ? 'Player' : 'Dungeon Master'}
+                        </Typography>
+                        <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+                          {m.text}
+                        </Typography>
+                        <ToolActivityList events={m.tool_events} />
+                      </Box>
+                    ))}
+                    {loading && (
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <CircularProgress size={16} />
+                        <Typography variant="caption" color="text.secondary">
+                          DM is thinking &amp; rolling dice...
+                        </Typography>
+                      </Box>
+                    )}
+                    <div ref={bottomRef} />
+                  </Stack>
+                </Box>
+
+                {/* Quick actions + input */}
+                <Box sx={{ p: 1.25, borderTop: 1, borderColor: 'divider' }}>
+                  <Stack direction="row" spacing={0.5} sx={{ mb: 0.75, flexWrap: 'wrap' }}>
+                    {QUICK_PROMPTS.map((q) => (
+                      <Chip
+                        key={q}
+                        size="small"
+                        label={q}
+                        onClick={() => handleSend(q)}
+                        disabled={loading}
+                        sx={{ fontSize: 11, height: 22 }}
+                      />
+                    ))}
+                  </Stack>
+                  <Stack direction="row" spacing={0.75}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      placeholder="What do you do?"
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          handleSend();
+                        }
+                      }}
+                    />
+                    <IconButton
+                      color="primary"
+                      onClick={() => handleSend()}
+                      disabled={loading || !input.trim()}
+                    >
+                      <SendIcon />
+                    </IconButton>
+                  </Stack>
+                </Box>
+              </Box>
+            ) : (
+              <Box sx={{ flex: 1, overflowY: 'auto', p: 1.5 }}>
+                {/* Spawner */}
+                <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
+                  Spawn Humblewood Creature / NPC
+                </Typography>
+                <FormControl fullWidth size="small" sx={{ mb: 1 }}>
+                  <InputLabel>Creature or NPC</InputLabel>
+                  <Select
+                    label="Creature or NPC"
+                    value={selectedCreature}
+                    onChange={(e) => setSelectedCreature(String(e.target.value))}
+                  >
+                    {allCreatures.map((c) => (
+                      <MenuItem key={`${c.group}-${c.slug}`} value={c.name}>
+                        [{c.group}] {c.name} {c.cr ? `(CR ${c.cr.split(' ')[0]})` : ''}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
+                  <TextField
+                    size="small"
+                    type="number"
+                    label="X"
+                    value={spawnX}
+                    onChange={(e) => setSpawnX(Number(e.target.value))}
+                    sx={{ width: 80 }}
+                  />
+                  <TextField
+                    size="small"
+                    type="number"
+                    label="Y"
+                    value={spawnY}
+                    onChange={(e) => setSpawnY(Number(e.target.value))}
+                    sx={{ width: 80 }}
+                  />
+                  <Button variant="contained" size="small" onClick={handleSpawn} sx={{ flex: 1 }}>
+                    Spawn on Map
+                  </Button>
+                </Stack>
+
+                <Divider sx={{ my: 1.5 }} />
+
+                {/* Visual gallery */}
+                <Tabs
+                  value={visualTab}
+                  onChange={(_, v) => setVisualTab(v)}
+                  variant="fullWidth"
+                  sx={{ mb: 1, minHeight: 34 }}
+                >
+                  <Tab label="Maps (4)" sx={{ minHeight: 34, fontSize: 12 }} />
+                  <Tab label="Battlemaps (7)" sx={{ minHeight: 34, fontSize: 12 }} />
+                  <Tab label="Spell GIFs (10)" sx={{ minHeight: 34, fontSize: 12 }} />
+                </Tabs>
+                <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
+                  {galleryAssets.map((asset) => (
+                    <Paper
+                      key={`${asset.type}-${asset.id}`}
+                      sx={{
+                        p: 0.5,
+                        cursor: 'pointer',
+                        border: '1px solid',
+                        borderColor:
+                          activeScene.file === asset.file ? '#ffb74d' : 'rgba(255,255,255,0.12)',
+                      }}
+                      onClick={() => {
+                        if (asset.type === 'gif') {
+                          setActiveGif(asset);
+                        } else {
+                          setActiveScene(asset);
+                        }
+                        setLightboxAsset(asset);
+                      }}
+                    >
+                      <Box
+                        component="img"
+                        src={asset.file}
+                        alt={asset.name}
+                        sx={{ width: '100%', height: 90, objectFit: 'cover', borderRadius: 0.5 }}
+                      />
+                      <Typography variant="caption" noWrap display="block" sx={{ mt: 0.25 }}>
+                        {asset.name}
+                      </Typography>
+                    </Paper>
+                  ))}
+                </Box>
+              </Box>
+            )}
+          </Paper>
+        )}
+      </Box>
+
+      {/* API Key Popover */}
+      <Popover
+        open={Boolean(keyAnchor)}
+        anchorEl={keyAnchor}
+        onClose={() => setKeyAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Box sx={{ p: 2, width: 290 }}>
+          <Typography variant="subtitle2" gutterBottom>
+            Gemini API Key (in-memory only)
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="password"
+            placeholder="AIza..."
+            value={apiKeyDraft}
+            onChange={(e) => setApiKeyDraft(e.target.value)}
+            sx={{ mb: 1 }}
+          />
+          <Button fullWidth variant="contained" size="small" onClick={handleSaveApiKey}>
+            Save for Session
+          </Button>
+        </Box>
+      </Popover>
+
+      {/* Fullscreen Lightbox */}
+      <Dialog
+        open={Boolean(lightboxAsset)}
+        onClose={() => setLightboxAsset(null)}
+        maxWidth="lg"
+        fullWidth
+      >
+        <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span>{lightboxAsset?.name}</span>
+          <IconButton onClick={() => setLightboxAsset(null)}>
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          {lightboxAsset && (
+            <Box
+              component="img"
+              src={lightboxAsset.file}
+              alt={lightboxAsset.name}
+              sx={{ width: '100%', maxHeight: '78vh', objectFit: 'contain' }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+export default DMChatDrawer;

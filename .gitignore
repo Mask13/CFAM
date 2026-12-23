@@ -1,13 +1,18 @@
 
 dnd.egg-info/PKG-INFO
 *.pyc
+__pycache__/
+.pytest_cache/
 /build
 /dnd.egg-info
 .vscode/settings.json
 dnd.egg-info/SOURCES.txt
 /.venv
+.env
+data/campaigns/
 
 /ui/node_modules
+/ui/dist
 /ui/public/assets/entities
 *.mp3
 /ui/public/assets/effects

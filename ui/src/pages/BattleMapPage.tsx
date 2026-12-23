@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Box, Snackbar, Alert } from '@mui/material';
 import CharacterSheetPage from './CharacterSheetPage';
 import EventQ from '../components/events/EventQ';
+import DMChatDrawer from '../components/dm/DMChatDrawer';
 import { BattleMapCanvas } from '../components/battlemap';
 import { EntitySummaryOverlays } from '../components/battlemap/summaries';
 import BackgroundMusicPlayer from '../components/music/BackgroundMusicPlayer';
@@ -111,6 +112,9 @@ const BattleMapPage: React.FC = () => {
 
       {/* Event Queue */}
       <EventQ />
+
+      {/* Humblewood Gemini AI DM Drawer */}
+      <DMChatDrawer />
     </Box>
   );
 };
