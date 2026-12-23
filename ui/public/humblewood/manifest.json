@@ -1,0 +1,179 @@
+{
+  "maps": [
+    {
+      "id": "alderheart",
+      "name": "Alderheart",
+      "file": "/humblewood/maps/Alderheart-Map.png"
+    },
+    {
+      "id": "theavium",
+      "name": "TheAvium",
+      "file": "/humblewood/maps/TheAvium-Map.png"
+    },
+    {
+      "id": "winnowingreach",
+      "name": "WinnowingReach",
+      "file": "/humblewood/maps/WinnowingReach-Map.png"
+    },
+    {
+      "id": "world",
+      "name": "World",
+      "file": "/humblewood/maps/World-Map.png"
+    }
+  ],
+  "battlemaps": [
+    {
+      "id": "banditcamp",
+      "name": "Bandit Camp",
+      "file": "/humblewood/battlemaps/BanditCamp.png"
+    },
+    {
+      "id": "elizasemporium",
+      "name": "Elizas Emporium",
+      "file": "/humblewood/battlemaps/ElizasEmporium.png"
+    },
+    {
+      "id": "innerkeep",
+      "name": "Inner Keep",
+      "file": "/humblewood/battlemaps/InnerKeep.png"
+    },
+    {
+      "id": "mokkdencaverns",
+      "name": "Mokkden Caverns",
+      "file": "/humblewood/battlemaps/MokkdenCaverns.png"
+    },
+    {
+      "id": "scorchedgrove",
+      "name": "Scorched Grove",
+      "file": "/humblewood/battlemaps/ScorchedGrove.png"
+    },
+    {
+      "id": "secretlaboratory",
+      "name": "Secret Laboratory",
+      "file": "/humblewood/battlemaps/SecretLaboratory.png"
+    },
+    {
+      "id": "susanshut",
+      "name": "Susans Hut",
+      "file": "/humblewood/battlemaps/SusansHut.png"
+    }
+  ],
+  "gifs": [
+    {
+      "id": "ambushprey",
+      "name": "Ambush Prey",
+      "file": "/humblewood/gifs/AmbushPrey.gif"
+    },
+    {
+      "id": "elevatedsight",
+      "name": "Elevated Sight",
+      "file": "/humblewood/gifs/ElevatedSight.gif"
+    },
+    {
+      "id": "featheredreach",
+      "name": "Feathered Reach",
+      "file": "/humblewood/gifs/FeatheredReach.gif"
+    },
+    {
+      "id": "globeoftwilight",
+      "name": "Globeof Twilight",
+      "file": "/humblewood/gifs/GlobeofTwilight.gif"
+    },
+    {
+      "id": "gustbarrier",
+      "name": "Gust Barrier",
+      "file": "/humblewood/gifs/GustBarrier.gif"
+    },
+    {
+      "id": "invoketheamaranthine",
+      "name": "Invokethe Amaranthine",
+      "file": "/humblewood/gifs/InvoketheAmaranthine.gif"
+    },
+    {
+      "id": "shapeplants",
+      "name": "Shape Plants",
+      "file": "/humblewood/gifs/ShapePlants.gif"
+    },
+    {
+      "id": "spinyshield",
+      "name": "Spiny Shield",
+      "file": "/humblewood/gifs/SpinyShield.gif"
+    },
+    {
+      "id": "stellarbodies",
+      "name": "Stellar Bodies",
+      "file": "/humblewood/gifs/StellarBodies.gif"
+    },
+    {
+      "id": "veilofdusk",
+      "name": "Veilof Dusk",
+      "file": "/humblewood/gifs/VeilofDusk.gif"
+    }
+  ],
+  "standees": [
+    {
+      "page": 1,
+      "file": "/humblewood/standees/standee_p01.png"
+    },
+    {
+      "page": 2,
+      "file": "/humblewood/standees/standee_p02.png"
+    },
+    {
+      "page": 3,
+      "file": "/humblewood/standees/standee_p03.png"
+    },
+    {
+      "page": 4,
+      "file": "/humblewood/standees/standee_p04.png"
+    },
+    {
+      "page": 5,
+      "file": "/humblewood/standees/standee_p05.png"
+    },
+    {
+      "page": 6,
+      "file": "/humblewood/standees/standee_p06.png"
+    },
+    {
+      "page": 7,
+      "file": "/humblewood/standees/standee_p07.png"
+    },
+    {
+      "page": 8,
+      "file": "/humblewood/standees/standee_p08.png"
+    },
+    {
+      "page": 9,
+      "file": "/humblewood/standees/standee_p09.png"
+    },
+    {
+      "page": 10,
+      "file": "/humblewood/standees/standee_p10.png"
+    },
+    {
+      "page": 11,
+      "file": "/humblewood/standees/standee_p11.png"
+    },
+    {
+      "page": 12,
+      "file": "/humblewood/standees/standee_p12.png"
+    },
+    {
+      "page": 13,
+      "file": "/humblewood/standees/standee_p13.png"
+    },
+    {
+      "page": 14,
+      "file": "/humblewood/standees/standee_p14.png"
+    },
+    {
+      "page": 15,
+      "file": "/humblewood/standees/standee_p15.png"
+    },
+    {
+      "page": 16,
+      "file": "/humblewood/standees/standee_p16.png"
+    }
+  ]
+}

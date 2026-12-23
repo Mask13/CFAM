@@ -1,0 +1,419 @@
+[
+  {
+    "name": "Ashsnake",
+    "raw_text": "177\nAppendix A: Bestiary\nferocious fiends\n ASHSNAKE\nAshsnakes are huge monstrosities which resemble snakes \nmolded from volcanic magma. Their bodies seeth with an \ninternal heat below the charcoal-gray scales that cover their \nforms. While the blazing light emanating from their empty eye \nsockets makes it appear as though ashsnakes can see, they rely \nentirely on vibrations to assess their surroundings. \nMysterious Origins\nLittle is known about the origins of the ashsnake. They \nrecently emerged from beneath the ashen plains of the \nScorched Grove and appear to have an insatiable hunger. \nAshnakes use the mounds of ash and dust in the Grove to \nconceal their presence, allowing them to close in on unwary \nprey and ambush them. While not particularly intelligent, \nashsnakes possess predatorial cunning and survival instincts \neerily reminiscent of the fauna that inhabited the Grove before \nits burning.\nSightless Worms\nAshsnakes have no ability to detect sights and sounds in \na traditional sense. They are, however, adept at sensing even \nthe smallest vibration, and the slightest footfall is enough to \ndraw their attention. Some scholars believe it may be possible \nto \u201cdisappear\u201d from an ashsnakes \u201cvision\u201d by standing perfectly \nstill, but finding volunteers to confirm this theory has under\u00ad\nstandably proven difficult.\nashsnake\nhuge monstrosity, unaligned\na\nArmor Class \t\n14 (natural armor) (18 while under ash)\nHit Points\t\n67 (7d12 + 21)\nSpeed\t\n40 ft., burrow 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n16 (+3)\n12 (+1)\n16 (+3)\n4 (-3)\n12 (+1)\n4 (-3)\na\nDamage Vulnerabilities\u0003 cold\nDamage Resistances\u0003 fire\nSenses\u0003 blindsight 30 ft. (blind beyond this radius), \ntremorsense 60 ft., passive Perception 11\nLanguages\u0003 understands Ignan, but can\u2019t speak\nChallenge\u0003 4 (1,100 XP)\na\nAsh Cover. The ashsnake has advantage on Dexterity \n(Stealth) checks made when it is burrowing in ash, as well \nas a +4 bonus to its armor class.\nEruption. When the ashsnake emerges from burrowing, \nany creature within 5 feet of it that is at least one size \nsmaller than the ashsnake must make a DC 14 Dexterity \nsaving throw or be knocked prone.\nActions\nMultiattack. The Ashsnake can make one bite attack and \neither one Constrict or Crush attack each round.\nBite. Melee Weapon Attack: +5 to hit, reach 10 ft., one \ntarget. Hit: 8 (1d10 + 3) piercing damage.\nConstrict. Melee Weapon Attack: +5 to hit, reach 10 ft., one \ntarget. Hit: 11 (2d8 + 3) bludgeoning damage and the target \nis grappled (escape DC 14). Until the grapple ends the \ntarget is restrained and the ashsnake cannot constrict or \ncrush another target. The ashsnake can release the target \nat any time during its turn.\nCrush. The ashsnake crushes its grappled target, dealing 11 \n(2d8 + 3) bludgeoning damage.\nAshen Breath (Recharge 5-6). The ashsnake breathes out \na cloud of superheated ash in a 15-foot cone. Each creature \nin the area must make a DC 14 Dexterity saving throw, \ntaking 11 (2d10) fire damage on a failed save, or half as \nmuch on a success.\na\n\u201cBeneath the ash it lies in wait. \nA hiss, a snap, and it\u2019s too late.\u201d\n- From The Epic of Fire, a centuries old poem.\nAppendix A | Bestiary\n\na\n\u201cIt flared so brightly as it consumed the trees\u2026\nleaving naught but ashes in its wake.\u201d\n- Witness account of The Great Calamity\n178\nAppendix A | Bestiary",
+    "armor_class": "14 (natural armor) (18 while under ash)",
+    "hit_points": "67 (7d12 + 21)",
+    "speed": "40 ft., burrow 30 ft.",
+    "abilities": {
+      "STR": {
+        "score": 16,
+        "mod": "+3"
+      },
+      "DEX": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "CON": {
+        "score": 16,
+        "mod": "+3"
+      },
+      "INT": {
+        "score": 4,
+        "mod": "-3"
+      },
+      "WIS": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "CHA": {
+        "score": 4,
+        "mod": "-3"
+      }
+    }
+  },
+  {
+    "name": "Aspect of Fire",
+    "raw_text": "179\nASPECT OF FIRE\nThe aspect of fire is an elemental creature of fire and \nmolten rock, whose gargantuan frame could easily be mistaken \nfor a small mountain. The aspect is not only a creature of heat \nand energy, but also of destruction and rage, and it appears to \ndraw strength from the forests its flames consume.\nPrimal Incarnation\nA creature of legend, it is believed by some that this was \nthe \u201cbeing of fire and destruction\u201d said to have caused the \nGreat Calamity that created the Scorched Grove many centu\u00ad\nries ago. The aspect possesses frightening power, enough to \ncause serious harm to the Wood and all those who inhabit it. \nLong has it been forgotten that the creature was conjured in a \nlost ritual. Shortly afterwards, it was sealed away beneath the \nScorched Grove where its presence has continued to affect the \nregion. Centuries of dormancy have weakened the aspect, as \nits essence has seeped into the surrounding land. Since being \nreleased, it has begun to amass power for itself by consuming \nplants, trees, and other living beings in flame. Once it attains \nenough energy to completely break the mystical fetters that tie \nit to the Scorched Grove, it will be an unstoppable force that \ncould very well bring fiery ruin to all of Humblewood. \nStirring in its Slumber\nThe strange occurrences of late have many prominent \nscholars baffled: unusually aggressive emberbats, the appear\u00ad\nance of ashsnakes, the increased frequency of forest fires, and \nmany other phenomena which have never been seen before in \nHumblewood. More than mere legend, the aspect is the reason \nfor all of these. As a creature of primordial fire, it is inextri\u00ad\ncably bound to the plane of its element. Even as it slumbered \nbeneath the Grove for generations, the aspect has stirred, its \npresence causing a weakening in the barrier which keeps the \nmaterial plane separate from the plane of fire, allowing for \nweaker creatures to slip through.\nThe aspect\u2019s essence has also seeped into the Scorched \nGrove, causing the landscape to take on far stronger elemental \nproperties than before. The fundamental shift in the Grove\u2019s \nnature has effectively thwarted the efforts of the Tenders, who \nhave for so long sought to heal this burned land. As the aspect \ncontinues to grow in power, more of this harmful elemental \nenergy will be released, and even more powerful creatures will \narise from the flames. If this otherworldly power spreads across \nthe forest unchecked, all of Humblewood might suffer the fate \nof the Scorched Grove.\naspect of fire\ngargantuan elemental, unaligned\na\nArmor Class \t\n15 (natural armor)\nHit Points \t\n174 (12d20 + 48)\nSpeed \t\n40 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n21 (+5)\n13(+1)\n18 (+4)\n6 (-2)\n15 (+2)\n14 (+2)\na\nSaving Throws \u0003Wis +6\nDamage Resistances\u0003 bludgeoning, piercing, and slashing \nfrom nonmagical weapons\nDamage Immunities\u0003 fire, poison\nCondition Immunities\u0003 exhaustion, grappled, paralyzed, \npetrified, poisoned, restrained, unconscious\nSenses\u0003 darkvision 120 ft., passive Perception 12\nLanguages\u0003 Ignan\nChallenge\u0003 12 (8,400 XP)\na\nLegendary Resistance (3/day). If the aspect of fire fails a \nsaving throw, it can choose to succeed instead.\nMolten Skin. Any creature who touches, makes a melee \nattack within 5 feet of, or ends their turn within 5 feet of \nthe aspect takes 11 (2d10) fire damage. Flammable objects \nwithin 5 feet of the aspect burst into flames.\nNatural Light. The aspect gives off bright light in a \n60-foot-radius and dim light for an additional 60 feet.\nCooling. If the aspect of fire takes 50 or more cold damage \nin one round, its speed is reduced to 0 until the end of its \nnext turn.\nFuel for the Fire. The aspect of fire doesn\u2019t treat plant life \nas difficult terrain. Whenever the aspect begins its turn in \na space of plant life that provides cover, it burns the plant \nlife away from all spaces it is currently occupying, healing \n1d4 hit points for each 5-foot square of such plant life it has \nconsumed. If it heals for 17 or more damage in this way, it \nflares up, recharging its magma throw action.\nActions\nMultiattack. The aspect makes two molten fist attacks.\nMolten Fist. Melee Weapon Attack: +9 to hit, reach 15 ft., \none target. Hit: 16 (2d10 + 5) fire damage.\nStomp. Melee Weapon Attack: +9 to hit, reach 5 ft., one \ntarget. Hit: 20 (3d10 + 5) fire damage. The target must \nsucceed on a DC 17 Constitution saving throw or be \nknocked prone.\nMagma Throw (Recharge 5-6). The aspect hurls a ball \nof molten rock. Choose a location within 60 feet of the \naspect. All creatures within 15 feet of the target location \nmust make a DC 17 Dexterity saving throw. On a failure, \na creature takes 22 (4d10) fire damage. On a success, the \ncreature takes half as much damage.\nLegendary Actions\nThe aspect of fire can take 3 legendary actions, choosing \nfrom the options below. Only one legendary action option \ncan be used at a time, and only at the end of another crea\u00ad\nture\u2019s turn. The aspect regains spent legendary actions at \nthe start of its turn.\nDetect. The aspect makes a Wisdom (Perception) check.\nMolten Fist. The aspect makes a molten fist attack.\nMagma Barrage (Costs 2 Actions). The aspect of fire uses \nits magma throw action. It may use this ability if it has not \nyet been recharged by dealing 17 points of cold damage \nto itself.\nAppendix A | Bestiary",
+    "armor_class": "15 (natural armor)",
+    "hit_points": "174 (12d20 + 48)",
+    "speed": "40 ft.",
+    "abilities": {
+      "STR": {
+        "score": 21,
+        "mod": "+5"
+      },
+      "DEX": {
+        "score": 13,
+        "mod": "+1"
+      },
+      "CON": {
+        "score": 18,
+        "mod": "+4"
+      },
+      "INT": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "WIS": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CHA": {
+        "score": 14,
+        "mod": "+2"
+      }
+    }
+  },
+  {
+    "name": "Birdfolk Skeleton",
+    "raw_text": "179\nASPECT OF FIRE\nThe aspect of fire is an elemental creature of fire and \nmolten rock, whose gargantuan frame could easily be mistaken \nfor a small mountain. The aspect is not only a creature of heat \nand energy, but also of destruction and rage, and it appears to \ndraw strength from the forests its flames consume.\nPrimal Incarnation\nA creature of legend, it is believed by some that this was \nthe \u201cbeing of fire and destruction\u201d said to have caused the \nGreat Calamity that created the Scorched Grove many centu\u00ad\nries ago. The aspect possesses frightening power, enough to \ncause serious harm to the Wood and all those who inhabit it. \nLong has it been forgotten that the creature was conjured in a \nlost ritual. Shortly afterwards, it was sealed away beneath the \nScorched Grove where its presence has continued to affect the \nregion. Centuries of dormancy have weakened the aspect, as \nits essence has seeped into the surrounding land. Since being \nreleased, it has begun to amass power for itself by consuming \nplants, trees, and other living beings in flame. Once it attains \nenough energy to completely break the mystical fetters that tie \nit to the Scorched Grove, it will be an unstoppable force that \ncould very well bring fiery ruin to all of Humblewood. \nStirring in its Slumber\nThe strange occurrences of late have many prominent \nscholars baffled: unusually aggressive emberbats, the appear\u00ad\nance of ashsnakes, the increased frequency of forest fires, and \nmany other phenomena which have never been seen before in \nHumblewood. More than mere legend, the aspect is the reason \nfor all of these. As a creature of primordial fire, it is inextri\u00ad\ncably bound to the plane of its element. Even as it slumbered \nbeneath the Grove for generations, the aspect has stirred, its \npresence causing a weakening in the barrier which keeps the \nmaterial plane separate from the plane of fire, allowing for \nweaker creatures to slip through.\nThe aspect\u2019s essence has also seeped into the Scorched \nGrove, causing the landscape to take on far stronger elemental \nproperties than before. The fundamental shift in the Grove\u2019s \nnature has effectively thwarted the efforts of the Tenders, who \nhave for so long sought to heal this burned land. As the aspect \ncontinues to grow in power, more of this harmful elemental \nenergy will be released, and even more powerful creatures will \narise from the flames. If this otherworldly power spreads across \nthe forest unchecked, all of Humblewood might suffer the fate \nof the Scorched Grove.\naspect of fire\ngargantuan elemental, unaligned\na\nArmor Class \t\n15 (natural armor)\nHit Points \t\n174 (12d20 + 48)\nSpeed \t\n40 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n21 (+5)\n13(+1)\n18 (+4)\n6 (-2)\n15 (+2)\n14 (+2)\na\nSaving Throws \u0003Wis +6\nDamage Resistances\u0003 bludgeoning, piercing, and slashing \nfrom nonmagical weapons\nDamage Immunities\u0003 fire, poison\nCondition Immunities\u0003 exhaustion, grappled, paralyzed, \npetrified, poisoned, restrained, unconscious\nSenses\u0003 darkvision 120 ft., passive Perception 12\nLanguages\u0003 Ignan\nChallenge\u0003 12 (8,400 XP)\na\nLegendary Resistance (3/day). If the aspect of fire fails a \nsaving throw, it can choose to succeed instead.\nMolten Skin. Any creature who touches, makes a melee \nattack within 5 feet of, or ends their turn within 5 feet of \nthe aspect takes 11 (2d10) fire damage. Flammable objects \nwithin 5 feet of the aspect burst into flames.\nNatural Light. The aspect gives off bright light in a \n60-foot-radius and dim light for an additional 60 feet.\nCooling. If the aspect of fire takes 50 or more cold damage \nin one round, its speed is reduced to 0 until the end of its \nnext turn.\nFuel for the Fire. The aspect of fire doesn\u2019t treat plant life \nas difficult terrain. Whenever the aspect begins its turn in \na space of plant life that provides cover, it burns the plant \nlife away from all spaces it is currently occupying, healing \n1d4 hit points for each 5-foot square of such plant life it has \nconsumed. If it heals for 17 or more damage in this way, it \nflares up, recharging its magma throw action.\nActions\nMultiattack. The aspect makes two molten fist attacks.\nMolten Fist. Melee Weapon Attack: +9 to hit, reach 15 ft., \none target. Hit: 16 (2d10 + 5) fire damage.\nStomp. Melee Weapon Attack: +9 to hit, reach 5 ft., one \ntarget. Hit: 20 (3d10 + 5) fire damage. The target must \nsucceed on a DC 17 Constitution saving throw or be \nknocked prone.\nMagma Throw (Recharge 5-6). The aspect hurls a ball \nof molten rock. Choose a location within 60 feet of the \naspect. All creatures within 15 feet of the target location \nmust make a DC 17 Dexterity saving throw. On a failure, \na creature takes 22 (4d10) fire damage. On a success, the \ncreature takes half as much damage.\nLegendary Actions\nThe aspect of fire can take 3 legendary actions, choosing \nfrom the options below. Only one legendary action option \ncan be used at a time, and only at the end of another crea\u00ad\nture\u2019s turn. The aspect regains spent legendary actions at \nthe start of its turn.\nDetect. The aspect makes a Wisdom (Perception) check.\nMolten Fist. The aspect makes a molten fist attack.\nMagma Barrage (Costs 2 Actions). The aspect of fire uses \nits magma throw action. It may use this ability if it has not \nyet been recharged by dealing 17 points of cold damage \nto itself.\nAppendix A | Bestiary",
+    "armor_class": "15 (natural armor)",
+    "hit_points": "174 (12d20 + 48)",
+    "speed": "40 ft.",
+    "abilities": {
+      "STR": {
+        "score": 21,
+        "mod": "+5"
+      },
+      "DEX": {
+        "score": 13,
+        "mod": "+1"
+      },
+      "CON": {
+        "score": 18,
+        "mod": "+4"
+      },
+      "INT": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "WIS": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CHA": {
+        "score": 14,
+        "mod": "+2"
+      }
+    }
+  },
+  {
+    "name": "Cobblefright",
+    "raw_text": "180\nBIRDFOLK SKELETON\nDeceased birdfolk granted a semblance of life \nthrough necromantic spells don\u2019t have memory per se, \nbut their skeletal bodies retain familiarity with tasks \nthey performed in life. They also remain skilled with \nweapons they wielded in life, making them useful \nguards or servants. \nUnnatural Life\nAnimated skeletons are common among the prac\u00ad\ntitioners of the necromantic arts. Even at the Avium, \nwhere necromancy is forbidden in practice, it is taught \nin theory. A common exception is the use of animated \nskeletons for menial tasks around the college. The \nreanimation of birdfolk who did not give their express \nconsent in life is seen as a violation of their memory, so \nthese skeletons usually consist of former college staff \nwho desired to stay and help long past their own time. \nNot all scholars agree that even this relatively benign \nform of necromancy should be allowed, while others \ndon\u2019t see why permission from the dead should be \nnecessary, believing that \u201cdead is dead\u201d. Though the \nconsent policy remains in place, heady debates over the \nethics of certain forms of necromancy have resulted in \nthe shunning of more morally flexible scholars.\nCOBBLEFRIGHT\nCobblefrights are undead monstrosities created \nthrough dark necromancy. Rumored to have been orig\u00ad\ninally devised by the mad necromancer Lathrus of the \nNight\u2019s Call, cobblefrights are made by linking several \nbirdfolk skeletons together to form one frightening \ncreature with enhanced physical properties. Among \nthose who have studied Lathrus\u2019 research, only the \nmost reckless have tried to create a cobblefright of their \nown, often to disastrous effect. \nHorror of Horrors\nCobblefrights are generally pieced together from \nthe skeletons of five or six birdfolk. The combination \nof multiple bodies allows not only for a larger and \nmore robust design, but also vastly increases the quan\u00ad\ntity of necromantic energies cobblefrights contain. This \nincreased capacity for power provides cobblefrights \nwith tremendous strength, as much as a dozen birdfolk \ncombined. It also grants cobblefright bones greater \ndurability. Their remarkable power and resilience is \nsomewhat of a double-edged sword, as cobblefrights \nalso require a large amount of necromantic energy to \nbe sustained. The surviving records of \ncobblefright creators note that, quite unexpectedly, \nthe creatures developed the ability to drain the life \nforce of other living beings, replenishing their own \nenergy in the process. This makes cobblefrights useful \nas independent sentries, so long as they have a steady \nsupply of living beings to fuel them. \nbirdfolk skeleton\nmedium undead, lawful evil\na\nArmor Class \t\n12 (natural armor)\nHit Points \t\n13 (2d8 + 4)\nSpeed \t\n30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n11 (+0)\n15 (+2)\n14 (+2)\n7 (-2)\n8 (-1)\n4 (-3)\na\nDamage Vulnerabilities\u0003 bludgeoning\nDamage Immunities\u0003 poison\nCondition Immunities\u0003 exhaustion, poisoned\nSenses\u0003 darkvision 60 ft., passive Perception 9\nLanguages\u0003 understands Auran and Birdfolk, \nbut can\u2019t speak\nChallenge\u0003 1/4 (50 XP)\na\nTalons. The birdfolk skeleton has advantage on Strength \n(Athletics) checks made to climb any surface its talons \ncould reasonably grip.\nActions\nShortsword. Melee Weapon Attack: +4 to hit, reach 5 ft., \none target. Hit: 5 (1d6 + 2) piercing damage.\nTalons. Melee Weapon Attack: +4 to hit, reach 5 ft., one \ntarget. Hit: 4 (1d4 + 2) piercing damage.\nAppendix A | Bestiary\n\n181\nChaotic Psyche\nThe discordant parts that comprise cobble\u00ad\nfrights exert tremendous strain on the bodies \nof these creatures. The source of this strain is \nrooted in the same magic that allows birdfolk \nskeletons to recall skills they once knew in life: \nthe bones remember. Remnants of the soul \nsuch as memories, desires, fears, skills, and \ncertain forms of knowledge are imprinted on \nthe bones of the departed. When activated \nby necromantic energy, these conflicting \nimpressions swirl chaotically within cobble\u00ad\nfrights. Since cobblefrights are composed \nof multiple bodies, often originating from \ndiffering times, places, and walks of life, the \nimpressions contained within the \ncreatures are particularly volatile \nand chaotic. This constant inter\u00ad\nnal conflict requires large and \nregular supplies of energy to keep \ncobblefrights stable, but it also \ngrants them a surprising degree \nof resistance against those who would seek to \nwrest control of the creatures away from their \ncreator. However, necromancers must be care\u00ad\nful to maintain control over these dangerous \ncreatures. Damaged cobblefrights will readily \nharvest their maker as an immediate source of \nlife energy.\nCobblefright\nlarge undead, chaotic evil\na\nArmor Class \t\n15 (natural armor)\nHit Points \t\n102 (12d10 + 36)\nSpeed \t\n30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n19 (+4)\n11 (+0)\n16 (+3)\n6 (-2)\n8 (-1)\n5 (-3)\na\nSaving Throws\u0003 Con +6, Wis +2\nDamage Immunities\u0003 poison\nCondition Immunities\u0003 charmed, exhaustion, poisoned\nSenses\u0003 darkvision 60 ft., passive Perception 9\nLanguages\u0003 understands Auran, Birdfolk, and any other \nlanguages it knew in life, but can\u2019t speak\nChallenge\u0003 5 (1,800 XP)\na\nBerserk. Whenever the cobblefright starts its turn with 40 \nhit points or fewer, roll a d6. On a 6, the cobblefright goes \nberserk. On each of its turns while berserk, the cobble\u00ad\nfright attacks the nearest creature it can see. If no creature \nis near enough to move to and attack, the cobblefright \nattacks an object, with preference for an object smaller \nthan itself. Once the cobblefright goes berserk, it contin\u00ad\nues to do so until it is destroyed or regains all its hit points.\nActions\nMultiattack. The cobblefright makes three claw attacks. \nOne of those attacks can be replaced by a grab attack.\nClaw. Melee Weapon Attack: +7 to hit, reach \n10 ft., one target. Hit: 8 (1d8 + 4) slashing damage. \nGrab. Melee Weapon Attack: +7 to hit, reach 10 ft., one \ncreature not grappled by the cobblefright. Hit: The target \nis grappled (escape DC 15). The cobblefright can grapple \nup to 2 targets at once. Once at the start of its turn for \neach target it has grappled the cobblefright can squeeze \nits victim. The target must make a DC 15 Strength saving \nthrow, taking 13 (2d8+4) bludgeoning damage on a \nfailed save.\nSoul Siphon. One creature the cobblefright has grappled \nmust make a DC 14 Constitution saving throw, taking \n11 (2d10) necrotic damage on a failed save, or half that \namount on a success. The target\u2019s hit point maximum is \nreduced by the amount of necrotic damage taken, and the \ncobblefright regains hit points equal to that amount. The \nreduction lasts until the target finishes a short or long rest.\nAppendix A | Bestiary",
+    "armor_class": "12 (natural armor)",
+    "hit_points": "13 (2d8 + 4)",
+    "speed": "30 ft.",
+    "abilities": {
+      "STR": {
+        "score": 11,
+        "mod": "+0"
+      },
+      "DEX": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "INT": {
+        "score": 7,
+        "mod": "-2"
+      },
+      "WIS": {
+        "score": 8,
+        "mod": "-1"
+      },
+      "CHA": {
+        "score": 4,
+        "mod": "-3"
+      }
+    }
+  },
+  {
+    "name": "Emberbat",
+    "raw_text": "182\nEMBERBAT\nCurious and gentle creatures, these tiny bats have ashen fur \nand noses which sport a small candle-sized flame. \nWinged Fire\nEmberbats only started appearing in Humblewood after \nthe calamity that befell the Scorched Grove, and scholars \nnearly all agree that the emergence of the creatures had some\u00ad\nthing to do with the elemental magics present in the Grove. \nThe flames that give the bats their name are lit through an \ninternal combustion process that issues fuel from their nostrils \nas they exhale. Emberbats appear able to start and stop this \nprocess at will. The bats obviously do not need the flames to \nsee, but it is hypothesized that the small candle serves to attract \nmoths or other insects into their waiting mouths, greatly facil\u00ad\nitating hunting.\nColonies of Combustion\nEmberbats are most often seen flying in clouds consisting \nof many different families acting in unison. The bats perform \nvirtually every task as a cohesive unit, from flying to hunting \nto nesting. The real threat they pose lies in the remarkable \ncoordination of their colonies. \nAlone, an emberbat is no more dangerous than a candle. \nBut together they have the potential to burn like a pit of hot \nembers, and can easily set dry tinder ablaze. When a colony \nof emberbats attacks a target, it is usually for defensive \npurposes. The air temperature within the cloud rises \ndangerously fast, and it has to potential to cook the \nvictim alive. When encountering a colony in the \nwild, it is best not to engage them. However, \nrecently colonies of emberbats are acting \naggressively towards travelers, harassing \nany who approach their expanding territo\u00ad\nries. Some swear they have seen emberbat \nsupercolonies whose heat could be felt \nfrom yards away. \nFine Familiars\nThroughout Humblewood\u2019s history, \nthe docile nature of the \nemberbats have made \nthem ideal familiars or \nanimal companions, \nespecially to masters \nwho journey into \ndark places.\nEmberbat\ntiny beast, unaligned\na\nArmor Class \t\n12\nHit Points \t\n2 (1d4)\nSpeed\t\n5 ft., fly 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n2 (-4)\n15 (+2)\n10 (+0)\n2 (-4)\n12 (+1)\n5 (-3)\na\nSenses\u0003 blindsight 60 ft., passive Perception 11\nLanguages\u0003 -\nChallenge\u0003 0 (10 XP)\na\nEcholocation. The emberbat can\u2019t use its blindsight while \ndeafened. \nKeen Hearing. The emberbat has advantage on Wisdom \n(Perception) checks that rely on hearing.\nEmber Flame. The emberbat can create a flame from its \nnose at will. It sheds bright light in a 5-foot-radius and dim \nlight in another 5 feet beyond this. This effect lasts until \nit is dismissed, which the emberbat can do at anytime. \nWhen lit, the flame also provides a small damage boost to \nthe emberbat\u2019s bite (already included in stat block). \nActions\nBite. Melee Weapon Attack: +0 to hit, reach 5 ft., one \ntarget. Hit: 1 piercing damage plus 1 fire damage.\nSwarm of Emberbats\nmedium swarm of tiny beasts, unaligned\na\nArmor Class \t\n12\nHit Points \t\n22 (5d8)\nSpeed \t\n0 ft., fly 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n5 (-3)\n15 (+2)\n10 (+0)\n3 (-4)\n10 (+0)\n5 (-3)\na\nDamage Resistances \u0003bludgeoning, piercing, slashing\nCondition Immunities \u0003charmed, frightened, grappled, \nparalyzed, petrified, prone, restrained, stunned\nSenses \u0003blindsight 60 ft., passive Perception 10\nLanguages \u0003-\nChallenge \u00031/2 (100 XP)\na\nEcholocation. The swarm can\u2019t use its blindsight \nwhile deafened. \nKeen Hearing. The swarm has advantage on Wisdom \n(Perception) checks that rely on hearing. \nFlame Essence. Any creature that starts their turn within 5 \nfeet of the emberbat swarm must make a DC 10 Constitu\u00ad\ntion saving throw, taking 2 (1d4) points of fire damage on \na failure.\nSwarm. The swarm can occupy another creature\u2019s space \nand vice versa, and the swarm can move through any \nopening large enough for a Tiny bat. The swarm can\u2019t \nregain hit points or gain temporary hit points.\nActions\nBites. Melee Weapon Attack: +4 to hit, reach 0 ft., one \ncreature in the swarm\u2019s space. Hit: 5 (2d4) piercing \ndamage, or 2 (1d4) piercing damage if the swarm has half \nof its hit points or fewer.\nAppendix A | Bestiary",
+    "armor_class": "12",
+    "hit_points": "2 (1d4)",
+    "speed": "5 ft., fly 30 ft.",
+    "challenge": "\u00031/2 (100 XP)",
+    "abilities": {
+      "STR": {
+        "score": 2,
+        "mod": "-4"
+      },
+      "DEX": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 10,
+        "mod": "+0"
+      },
+      "INT": {
+        "score": 2,
+        "mod": "-4"
+      },
+      "WIS": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "CHA": {
+        "score": 5,
+        "mod": "-3"
+      }
+    }
+  },
+  {
+    "name": "Swarm of Bats",
+    "raw_text": "182\nEMBERBAT\nCurious and gentle creatures, these tiny bats have ashen fur \nand noses which sport a small candle-sized flame. \nWinged Fire\nEmberbats only started appearing in Humblewood after \nthe calamity that befell the Scorched Grove, and scholars \nnearly all agree that the emergence of the creatures had some\u00ad\nthing to do with the elemental magics present in the Grove. \nThe flames that give the bats their name are lit through an \ninternal combustion process that issues fuel from their nostrils \nas they exhale. Emberbats appear able to start and stop this \nprocess at will. The bats obviously do not need the flames to \nsee, but it is hypothesized that the small candle serves to attract \nmoths or other insects into their waiting mouths, greatly facil\u00ad\nitating hunting.\nColonies of Combustion\nEmberbats are most often seen flying in clouds consisting \nof many different families acting in unison. The bats perform \nvirtually every task as a cohesive unit, from flying to hunting \nto nesting. The real threat they pose lies in the remarkable \ncoordination of their colonies. \nAlone, an emberbat is no more dangerous than a candle. \nBut together they have the potential to burn like a pit of hot \nembers, and can easily set dry tinder ablaze. When a colony \nof emberbats attacks a target, it is usually for defensive \npurposes. The air temperature within the cloud rises \ndangerously fast, and it has to potential to cook the \nvictim alive. When encountering a colony in the \nwild, it is best not to engage them. However, \nrecently colonies of emberbats are acting \naggressively towards travelers, harassing \nany who approach their expanding territo\u00ad\nries. Some swear they have seen emberbat \nsupercolonies whose heat could be felt \nfrom yards away. \nFine Familiars\nThroughout Humblewood\u2019s history, \nthe docile nature of the \nemberbats have made \nthem ideal familiars or \nanimal companions, \nespecially to masters \nwho journey into \ndark places.\nEmberbat\ntiny beast, unaligned\na\nArmor Class \t\n12\nHit Points \t\n2 (1d4)\nSpeed\t\n5 ft., fly 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n2 (-4)\n15 (+2)\n10 (+0)\n2 (-4)\n12 (+1)\n5 (-3)\na\nSenses\u0003 blindsight 60 ft., passive Perception 11\nLanguages\u0003 -\nChallenge\u0003 0 (10 XP)\na\nEcholocation. The emberbat can\u2019t use its blindsight while \ndeafened. \nKeen Hearing. The emberbat has advantage on Wisdom \n(Perception) checks that rely on hearing.\nEmber Flame. The emberbat can create a flame from its \nnose at will. It sheds bright light in a 5-foot-radius and dim \nlight in another 5 feet beyond this. This effect lasts until \nit is dismissed, which the emberbat can do at anytime. \nWhen lit, the flame also provides a small damage boost to \nthe emberbat\u2019s bite (already included in stat block). \nActions\nBite. Melee Weapon Attack: +0 to hit, reach 5 ft., one \ntarget. Hit: 1 piercing damage plus 1 fire damage.\nSwarm of Emberbats\nmedium swarm of tiny beasts, unaligned\na\nArmor Class \t\n12\nHit Points \t\n22 (5d8)\nSpeed \t\n0 ft., fly 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n5 (-3)\n15 (+2)\n10 (+0)\n3 (-4)\n10 (+0)\n5 (-3)\na\nDamage Resistances \u0003bludgeoning, piercing, slashing\nCondition Immunities \u0003charmed, frightened, grappled, \nparalyzed, petrified, prone, restrained, stunned\nSenses \u0003blindsight 60 ft., passive Perception 10\nLanguages \u0003-\nChallenge \u00031/2 (100 XP)\na\nEcholocation. The swarm can\u2019t use its blindsight \nwhile deafened. \nKeen Hearing. The swarm has advantage on Wisdom \n(Perception) checks that rely on hearing. \nFlame Essence. Any creature that starts their turn within 5 \nfeet of the emberbat swarm must make a DC 10 Constitu\u00ad\ntion saving throw, taking 2 (1d4) points of fire damage on \na failure.\nSwarm. The swarm can occupy another creature\u2019s space \nand vice versa, and the swarm can move through any \nopening large enough for a Tiny bat. The swarm can\u2019t \nregain hit points or gain temporary hit points.\nActions\nBites. Melee Weapon Attack: +4 to hit, reach 0 ft., one \ncreature in the swarm\u2019s space. Hit: 5 (2d4) piercing \ndamage, or 2 (1d4) piercing damage if the swarm has half \nof its hit points or fewer.\nAppendix A | Bestiary",
+    "armor_class": "12",
+    "hit_points": "2 (1d4)",
+    "speed": "5 ft., fly 30 ft.",
+    "challenge": "\u00031/2 (100 XP)",
+    "abilities": {
+      "STR": {
+        "score": 2,
+        "mod": "-4"
+      },
+      "DEX": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 10,
+        "mod": "+0"
+      },
+      "INT": {
+        "score": 2,
+        "mod": "-4"
+      },
+      "WIS": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "CHA": {
+        "score": 5,
+        "mod": "-3"
+      }
+    }
+  },
+  {
+    "name": "Forest Prowler",
+    "raw_text": "FOREST PROWLER\nForest prowlers feature prominently throughout folktales in \nHumblewood, notably as monsters in frightful stories. These \ncat-like beasts have the unique ability to grow leaves and moss \non their spotted fur, allowing them to camouflage perfectly \nwithin the forest canopy. \nFable and Folklore\nOne of the reasons forest prowlers have attained such \nmythic status is due to their elusive nature. They are adept \nat moving unseen through the canopy where they hunt, and \ntheir skills as ambush predators means that few who see them \nlive to tell the tale. In some communities the killing of a forest \nprowler is considered a rite of passage among beast hunters. \nThe large fangs seen adorning the necks of Humblewood\u2019s \ngreatest hunters and warriors, and cloaks made from prowler \nfur, are trophies that showcase one\u2019s prowess and skill.\nFierce Hunter\nForest prowlers are apex predators. They can claim virtually \nany prey they desire, but usually target deer, elk, and other \nlarge herbivores. Prowlers use their powerful bodies and \ngripping claws to drag their kill up into their tree nests, where \nit can be consumed at their leisure. These felines are known \nto travel long and winding paths through the forest, resid\u00ad\ning in temporary shelters throughout the seasons. Although \nnomadic, the prowlers are quite territorial of whatever area \nthey currently inhabit. Relatively passive in the winter, they \nare most active in the spring and summer during peak hunting \nand breeding seasons.\nForest Prowler\nlarge beast, unaligned\na\nArmor Class \t\n16 (natural armor)\nHit Points \t\n75 (10d10 + 20)\nSpeed \t\n40 ft., climbing 40 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n15 (+2)\n18 (+4)\n14 (+2)\n4 (-3)\n14 (+2)\n9 (-1)\na\nSkills\u0003 Perception +4, Stealth +6\nSenses\u0003 darkvision 60 ft., passive Perception 14\nLanguages\u0003 -\nChallenge\u0003 4 (1,100 XP)\na\nNatural Camouflage. The prowler has advantage on \nDexterity (Stealth) checks made in the forest. Creatures \nwho attack a target that cannot see them have advantage \non their attack roll.\nPounce. If the prowler moves at least 10 feet toward a \ncreature and then hits it with a claw attack on the same \nturn, that target must succeed on a DC 14 Strength saving \nthrow or be knocked prone. The prowler can use its bonus \naction to make another claw attack against this target.\nAmbuscade. The prowler can use the dash or hide action \nas a bonus action.\nActions\nMultiattack. The prowler makes two claw attacks and one \nbite attack.\nClaw. Melee Weapon Attack: +6 to hit, reach 5 ft., one \ntarget. Hit: 8 (1d8 + 4) slashing damage.\nBite. Melee Weapon Attack: +6 to hit, reach 5 ft., one \ntarget. Hit: 13 (2d8 + 4) piercing damage. If the target \nof the bite attack is prone, it takes an additional 4 (1d8) \npiercing damage.\na\n\u201cDid you see that? \nWas it just the wind in the leaves, \nor has a prowler come calling\u2026\u201d\n183\nAppendix A | Bestiary",
+    "armor_class": "16 (natural armor)",
+    "hit_points": "75 (10d10 + 20)",
+    "speed": "40 ft., climbing 40 ft.",
+    "abilities": {
+      "STR": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "DEX": {
+        "score": 18,
+        "mod": "+4"
+      },
+      "CON": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "INT": {
+        "score": 4,
+        "mod": "-3"
+      },
+      "WIS": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "CHA": {
+        "score": 9,
+        "mod": "-1"
+      }
+    }
+  },
+  {
+    "name": "Lesser Demon",
+    "raw_text": "184\nLESSER DEMON\nFor those still new to the art of summoning, a \nfumbled attempt to conjure forth an entity of great \npower often results in the appearance of a lesser demon \nin its place. These beings are lowly, vexing creatures, \neager to sow discord wherever they have been called. \nVile and Malicious\nWhile there are all manner of devils and \ndemons that seek to terrorize the good folk of \nthe world, others are more off-putting and \ndisgusting\u2014an embarrassing blunder for the \nfledgling witch or wizard whose invoca\u00ad\ntion went awry. Although not particularly \npowerful, lesser demons can still pose a \nserious threat to inexperienced conjurors and \nunsuspecting civilians.\nMOUNTAIN LION\nThe mountain lions of Humblewood\u2019s Crest Mountains \nare more than the mere beasts travelers may mistake them for. \nCovered in rocky protrusions that serve to protect as well as \ncamouflage them, mountain lions possess special powers as a \nresult of their ties to the elemental earth of their territory.\nMountain Stalker\nMountain lions live and hunt in their craggy mountain \nhomes. They are natural climbers and prefer to ambush \nunsuspecting prey rather than engage in prolonged chases \nacross the treacherous cliffs. A pride of mountain lions is led \nand protected by a large female. Males compete for the right \nto mate, and work together as a hunting party. While not as \nadept at pack hunting as wolves, a few mountain lions work\u00ad\ning in tandem can take down dangerous creatures of unusual \nsize, including basilisks and griffons.\nRoar of the Earth \nOwing to the magic of the elemental earth, mountain \nlions can gain limited control over nearby rocks with their roar. \nUsing this ability, they can cause rockslides to hinder their \nprey\u2019s escape or inflict critical damage. The ability takes a great \ndeal of energy, so many mountain lions use it sparingly, know\u00ad\ning it will be some time before they can call upon it again. \nLesser Demon\nsmall fiend (demon), chaotic evil\na\nArmor Class \t\n13 (natural armor)\nHit Points \t\n22 (4d6 + 8)\nSpeed \t\n30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n11 (+0)\n15 (+2)\n14 (+2)\n5 (-3)\n8 (-1)\n3 (-4)\na\nDamage Resistances\u0003 cold, fire, lightning\nDamage Immunities\u0003 poison\nCondition Immunities\u0003 poisoned\nSenses\u0003 darkvision 60 ft., passive Perception 9\nLanguages\u0003 Abyssal\nChallenge\u0003 1 (200 XP)\nActions\nMultiattack. The demon makes two attacks, one with \nits bite and one with its claws.\nBite. Melee Weapon Attack: +4 to hit, reach 5 ft., \none target. Hit: 5 (1d6 + 2) piercing damage.\nClaws. Melee Weapon Attack: +4 to hit, reach 5 ft., \none target. Hit: 7 (2d4 + 2) slashing damage.\nFoul Odor (1/day). The demon emits a cloud of poisonous \ngas that fills a 20-foot sphere and persists for 1 minute \nuntil it disperses into the surrounding air. The cloud \nspreads around corners, and the affected area is heavily \nobscured. Any creature that is completely within the cloud \nat the start of its turn must make a DC 11 Constitution \nsaving throw against the poison. On a failed save, the crea\u00ad\nture spends its action on that turn retching and reeling. \nCreatures immune to poison are immune to this effect. A \nmoderate wind (at least 10 miles per hour) disperses the \ncloud after 4 rounds. A strong wind (at least 20 miles per \nhour) will disperse it after 1 round.\nAppendix A | Bestiary",
+    "armor_class": "13 (natural armor)",
+    "hit_points": "22 (4d6 + 8)",
+    "speed": "30 ft.",
+    "abilities": {
+      "STR": {
+        "score": 11,
+        "mod": "+0"
+      },
+      "DEX": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "INT": {
+        "score": 5,
+        "mod": "-3"
+      },
+      "WIS": {
+        "score": 8,
+        "mod": "-1"
+      },
+      "CHA": {
+        "score": 3,
+        "mod": "-4"
+      }
+    }
+  },
+  {
+    "name": "Mountain Lion",
+    "raw_text": "Mountain Lion\nlarge beast, unaligned\na\nArmor Class\u0003 \t\n15 (natural armor)\nHit Points\u0003 \t\n37 (5d10 + 10)\nSpeed\u0003 \t\n40 ft., climb 30 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n17 (+3)\n15 (+2)\n14 (+2)\n3 (-4)\n14 (+2)\n6 (-2)\na\nSkills\u0003 Perception +4, Stealth +4\nSenses\u0003 passive Perception 14\nLanguages\u0003 -\nChallenge\u0003 1 (200 XP)\na\nKeen Smell. The mountain lion has advantage on Wisdom \n(Perception) checks that rely on smell.\nPounce. If the mountain lion moves at least 20 feet \ntowards a creature and then hits it with its claw attack \non the same turn, the target must succeed a DC 13 \nStrength saving throw or be knocked prone. The mountain \nlion can make a bite attack against a prone target as a \nbonus action.\nActions\nBite. Melee Weapon Attack: +5 to hit, reach 5 ft., one \ntarget. Hit: 8 (1d10 + 3) piercing damage.\nClaw. Melee Weapon Attack: +5 to hit, reach 5 ft., one \ntarget. Hit: 7 (1d8 + 3) slashing damage.\nCall Avalanche (Recharges after a Short or Long Rest). \nWith a mystic roar, the mountain lion can call down the \nvery rocks. So long as it is in mountainous terrain, it can \nuse its action to cause a rockslide to fall within a 15-foot-\nradius of a space it can see within 60 feet. Creatures in this \narea must make a DC 12 Dexterity saving throw, taking 13 \n(3d8) bludgeoning damage on a failure and half as much \non a success.\na\n\u201cThe results of their roar can \nhave quite an impact on adventurers.\u201d\n185\nAppendix A | Bestiary",
+    "abilities": {
+      "STR": {
+        "score": 17,
+        "mod": "+3"
+      },
+      "DEX": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "INT": {
+        "score": 3,
+        "mod": "-4"
+      },
+      "WIS": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "CHA": {
+        "score": 6,
+        "mod": "-2"
+      }
+    }
+  },
+  {
+    "name": "Caustic Slime",
+    "raw_text": "SLIME\nDeep in the murky marshes of the Mokk Fields, where \nwater lays stagnant and the stench of decay permeates all, the \nworlds of life and death intertwine. Within this ominous mire \nlurk some of the most unusual natural predators in Humble\u00ad\nwood. Collectively known as \u201cslimes\u201d, these oozes move slowly \nthrough the muck, well-camouflaged by the dark and pungent \nwaters, waiting to devour any hapless being that wanders \nwithin reach. \nSlimes are easily provoked, and while it isn\u2019t difficult to \noutrun one, some who have strayed into a slime\u2019s territory only \nfind out too late that they have been detected. Fortunately for \nmany swampland travelers, slimes have a slow metabolism, \nand can go without feeding for long periods. \nIn addition to being an important part of the ecosystem, \nmany slimes are either naturally magical, or yield organic \nmaterials which are in high demand among mages, scholars, \nand researchers. While slime hunting is a dangerous under\u00ad\ntaking, the perch of Winnowing Reach was built on the labor \nof so-called \u201cslime-wranglers\u201d, whose skill collecting valuable \nresidue from live slimes is directly responsible for transforming \nthe once minor outpost into a thriving site for \nscholarly innovation.\nThree main types of slimes have been classified, but as \nmagical creatures with strange properties, it\u2019s speculated that \nmore elusive slime species might exist somewhere in the \nremote swamps. The three documented types are: caustic \nslimes, shifting slimes, and sticky slimes.\nCAUSTIC SLIME\nThese pale green oozes have an astringent chemical odor, \nwhich mixes with the smell of liquefied flesh from their latest \nmeal. Owing to the slow speed at which they digest their \nvictims, the bones of partially-digested meals can be seen \nthrough their transparent exterior. Dissolving remnants move \nwithin the slimes in a macabre semblance of motion. \nThis phenomena has earned them the nickname \n\u201cgreen puppeteers\u201d.\nNatural Defenses\nCapable of producing a lethal acid that can eat away at \nstone and metal, caustic slimes are especially deadly. Even the \nslightest touch on exposed fur or feathers can be dangerous. \nMany would-be heroes have met a slow, grim demise after \nbeing engulfed by these strange creatures.\nCaustic Slime\nmedium ooze, unaligned\na\nArmor Class\u0003 \t\n8\nHit Points\u0003 \t\n22 (3d8 + 9)\nSpeed\u0003 \t\n20 ft., climb 20 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n15 (+2)\n6 (-2)\n16 (+3) \n1 (-5) \n6 (-2)\n1 (-5)\na\nDamage Immunities\u0003 acid\nCondition Immunities\u0003 blinded, charmed, deafened, \nexhaustion, frightened, prone\nSenses\u0003 blindsight 60 ft. (blind beyond this radius), \npassive Perception 8\nLanguages \u0003-\nChallenge\u0003 1/4 (50 XP)\na\nAmorphous. The slime can move through a space as \nnarrow as 1 inch wide without squeezing.\nSpider Climb. The slime can climb difficult surfaces, \nincluding vertically and upside down, without making an \nability check.\nCaustic.  Any creature that touches the slime or hits it \nwith a melee attack while within 5 feet of it must succeed \non a DC 12 Dexterity saving throw or take 2 (1d4) points of \nacid damage. \nActions\nPseudopod. Melee Weapon Attack: +4 to hit, reach 5 ft., \none target. Hit: 5 (1d6 + 2) points of acid damage.\nReactions\nSplit. When a slime that is Medium or larger and has 10 or \nmore hit points is hit with slashing damage, it splits into \ntwo new slimes. Each new slime has hit points equal to \nhalf the original slime\u2019s, rounded down. New slimes are \none size smaller than the previous size.\n186\nAppendix A | Bestiary",
+    "abilities": {
+      "STR": {
+        "score": 15,
+        "mod": "+2"
+      },
+      "DEX": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "CON": {
+        "score": 16,
+        "mod": "+3"
+      },
+      "INT": {
+        "score": 1,
+        "mod": "-5"
+      },
+      "WIS": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "CHA": {
+        "score": 1,
+        "mod": "-5"
+      }
+    }
+  },
+  {
+    "name": "Shifting Slime",
+    "raw_text": "187\nScientific Interest\nThough hazardous, the acid produced by these slimes is \nalso valued for its potential uses as a powerful sorcery reagent \nand an ingredient in potent potions. Some claim it can be \ndistilled into practical applications, like a solvent for metallur\u00ad\ngists and builders.\nSHIFTING SLIME\nA type of large and fluid ooze, shifting slimes have an \niridescent hue to them which seems to shift as they move. \nAccording to slime-wranglers, they can use magical energy to \ncreate an eerie bioluminescence. Shifting slime residue is a \nhighly sought after potent reagent, but it is hard to come by. \nDespite their size, these slimes are elusive and generally spend \ntheir time below ground where visibility is low. They can be \nquite difficult to locate when they conceal themselves in the \nsubterranean darkness, though these strange creatures are \nknown to leave trails of bioluminescent residue to lure in prey. \nAdaptive Defenses\nThis type of slime can harness magical energy within its \nform. Shifting slimes absorb and store magic passively over \ntime, but are also capable of absorbing magical jolts from \nspells. It is unclear exactly how much energy they can store, or \nfor how long.\nShifting slimes can develop a temporary immunity to \nvarious types of magic after exposure. This immunity in turn \nmakes it exceptionally difficult to destroy the slimes with a \nsingle type of magical energy. Luckily for slime-wranglers, \nshifting slimes are only capable of containing one energy type \nat a time. \nManifestation of Stored Power\nAfter absorbing magical energy, these slimes will change \ncolor based on the type of power absorbed. Because of \nthe rarity of shifting slimes, only a handful of people have \nwitnessed these changes. But, over generations, skilled \nslime-wranglers have managed to record which color a shifting \nslime will turn in response to different types of magic.\nshifting Slime\nlarge ooze, unaligned\na\nArmor Class\u0003 \t\n9\nHit Points\u0003 \t\n31 (3d10 + 15)\nSpeed\u0003 \t\n20 ft., climb 20 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n14 (+2)\n8 (-1)\n20 (+5)\n1 (-5)\n6 (-2)\n1 (-5)\na\nDamage Immunities \u0003Special; see Adaptive ability\nCondition Immunities \u0003blinded, charmed, deafened, \nexhaustion, frightened, prone\nSenses \u0003blindsight 60 ft. (blind beyond this radius), passive \nPerception 8\nLanguages \u0003-\nChallenge \u00031/2 (100 XP)\na\nAmorphous. The slime can move through a space as \nnarrow as 1 inch wide without squeezing.\nSpider Climb. The slime can climb difficult surfaces, \nincluding vertically and upside down, without making an \nability check.\nActions\nPseudopod. Melee Weapon Attack: +4 to hit, reach 5 ft., \none target. Hit: 5 (1d6 + 2) acid damage. The target is grap\u00ad\npled (escape DC 13). Until this grapple ends, the target is \nrestrained and the shifting slime can\u2019t make a pseudopod \nattack against another target.\nSwallow. The shifting slime makes one pseudopod attack \nagainst a target it is grappling that is at least one size \nsmaller than itself. If the attack hits, the target is swal\u00ad\nlowed, and the grapple ends. The swallowed target is \nrestrained, it has total cover against attacks and other \neffects outside the shifting slime, and it must make a \n\nDC 13 Constitution saving throw at the start of each of its \nturns taking 3 (1d6) acid damage on a failure. If the shifting \nslime used its adaptive ability to become immune to a \ndamage type, the damage dealt to the target on a failed \nsave becomes that type instead. The shifting slime can \nhave only one target swallowed at a time.\n\u0003If the shifting slime dies, a swallowed creature is no longer \nrestrained by it, and may move freely as the body of the \nslime quivers and neutralizes into an inert puddle of goo.\nReactions\nSplit. When a slime that is Medium or larger and has 10 or \nmore hit points is hit with slashing damage, it splits into \ntwo new slimes. Each new slime has hit points equal to \nhalf the original slime\u2019s, rounded down. New slimes are \none size smaller than the previous size. New shifting slimes \neach have the same damage type immunity as their \nparent slime and retain the Adaptive ability.\nAdaptive. Each time the slime is hit by a spell that deals \ndamage, it can become immune to that damage type \nfor 1 hour. When the slime changes the damage type it\u2019s \nimmune to, its color changes based on the table on the \nbelow. The slime can only be immune to one damage type \nat a time. Normally, shifting slimes are iridescent, shim\u00ad\nmering with all the colors of the rainbow.\nDamage Type\nSlime Color\nAcid\nLime Green\nCold\nIce Blue\nFire\nBright Crimson\nForce\nClear\nLightning\nVibrant Yellow\nNecrotic\nDark Black\nPoison\nDark Green\nPsychic\nBright Violet\nRadiant\nWarm Orange\nThunder\nBright White\n \nAppendix A | Bestiary",
+    "challenge": "\u00031/2 (100 XP)",
+    "abilities": {
+      "STR": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "DEX": {
+        "score": 8,
+        "mod": "-1"
+      },
+      "CON": {
+        "score": 20,
+        "mod": "+5"
+      },
+      "INT": {
+        "score": 1,
+        "mod": "-5"
+      },
+      "WIS": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "CHA": {
+        "score": 1,
+        "mod": "-5"
+      }
+    }
+  },
+  {
+    "name": "Sticky Slime",
+    "raw_text": "188\nSTICKY SLIME\nA semi-solid type of ooze, sticky slimes are far more robust \nthan their cousins. Experienced slime wranglers know never \nto attack them directly with weapons. The rubbery bodies of \nsticky slimes can suck a blade out of a wielder\u2019s hands, leaving \nthe attacker unarmed. \nTrue to Form\nSticky slimes are wholly described by their name. They \nleave a trail of extremely thick adhesive residue in their wake. \nWhile the residue itself is harmless, it can trap adventurers \nwhere they stand, and sticky slimes tend to live in proximity of \nfar more threatening monsters.\nWAKEWYRM\nWakewyrms are massive reptiles that have aspects of both \nsnakes and eels. On rare occasions they\u2019ve been spotted close \nto the shores of the Talongrip Coast, though many are quick to \ndismiss these accounts. Their name originates from the power\u00ad\nful tidal waves their bodies cause, which pose a considerable \nthreat to nearby vessels. \nOcean Tales\nDespite their size, wakewyrms are elusive, able to hide \nwithin the vast expanse of the ocean. The rarity of this creature \nhas bred many rumors about the exact nature of wakewyrms. \nAll sailors know at least a few stories about bizarre creatures of \nthe sea, including fantastical accounts of wakewyrms that lurk \nin the ocean\u2019s gloomy depths, able to sink an entire fleet of \nships. Such tales are more often fabrications than not, as few \nhave actually encountered these creatures.\nDevourer from the Deeps\nWakewyrms are more than a 100 feet long and weigh \nover 1000 tons. Their lashing tails, snapping jaws, and huge \nbodies can deal significant damage to a ship\u2019s hull, though they \nprefer to swallow sailors whole, swiftly pulling them into the \nfathoms below with hardly more than a splash. Filling their \ngullet with as many creatures as possible, wakewyrms let their \nstrong stomachs take care of their meals. While a fine tactic for \ndevouring fish or other large marine creatures, wakewyrms that \nswallow adventurers whole sometimes find the snack too much \nto handle. \nThough wakewyrms rarely encounter sailing vessels as they \ncross the ocean looking for food, the results are often violent. \nAfterwards, all that remains is nothing but a derelict phantom \nship, found wrecked against the rocks of distant shores.\nSticky Slime\nmedium ooze, unaligned\na\nArmor Class\u0003 \t\n6\nHit Points\u0003 \t\n13 (2d8 + 4)\nSpeed\u0003 \t\n15 ft., climb 15 ft\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n12 (+1)\n3 (-4)\n14 (+2)\n1 (-5)\n6 (-2)\n1 (-5)\na\nDamage Resistances\u0003 bludgeoning, piercing, and slashing\nCondition Immunities\u0003 blinded, charmed, deafened, \nexhaustion, frightened, prone\nSenses\u0003 blindsight 60 ft. (blind beyond this radius), \npassive Perception 8\nLanguages\u0003 -\nChallenge\u0003 1/8 (25 XP)\na\nAmorphous. The slime can move through a space as \nnarrow as 1 inch wide without squeezing.\nSlime Trail. The slime leaves a trail of ooze behind it that \nremains tacky for up to 15 minutes. A creature that steps \nin the ooze must succeed a DC 12 Strength saving throw \nor become restrained. A creature may attempt the saving \nthrow again at the end of each of its turns, ending the \neffect on a success.\nMucus. When the slime is hit by a melee attack, the \nattacker must succeed on a DC 12 Strength saving throw \nor their weapon becomes stuck in the slime. The weapon \ncan be wrenched out by using an action to make a \nStrength (Athletics) check against the same DC, freeing \nthe weapon on a success. All weapons stuck in the slime \ncan be retrieved once the slime is slain. \nActions\nPseudopod. Melee Weapon Attack: +3 to hit, reach 5 ft., \none target. Hit: 3 (1d4 + 1) bludgeoning damage.\nAppendix A | Bestiary",
+    "abilities": {
+      "STR": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "DEX": {
+        "score": 3,
+        "mod": "-4"
+      },
+      "CON": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "INT": {
+        "score": 1,
+        "mod": "-5"
+      },
+      "WIS": {
+        "score": 6,
+        "mod": "-2"
+      },
+      "CHA": {
+        "score": 1,
+        "mod": "-5"
+      }
+    }
+  },
+  {
+    "name": "Wakewyrm",
+    "raw_text": "Wakewyrm\nhuge beast, unaligned\na\nArmor Class\u0003 \t\n16 (natural armor)\nHit Points\u0003 \t\n136 (13d12 + 52)\nSpeed\u0003 \t\n20 ft., swim 50 ft.\na\nSTR\nDEX\nCON\nINT\nWIS \nCHA\n20 (+5)\n14 (+2)\n18 (+4)\n3 (-4)\n12 (+1)\n3 (-4)\na\nSenses\u0003 passive Perception 11\nLanguages\u0003 -\nChallenge\u0003 6 (2,300 XP)\na\nHold Breath. The wakewyrm can hold its breath \nfor 1 hour.\nActions\nMultiattack. The wakewyrm makes two attacks, one with \nits bite and one with its tail, or two bite attacks.\nBite. Melee Weapon Attack: +8 to hit, reach 20 ft., one \ntarget. Hit: 15 (3d6 + 5) piercing damage. The target must \nsucceed on a DC 16 Strength saving throw or be grappled \n(escape DC 16). The wakewyrm can only grapple one crea\u00ad\nture at a time, and cannot make bite attacks against other \ncreatures while it has a creature grappled.\nTail. Melee Weapon Attack: +8 to hit, reach 25 ft., one \ntarget. Hit: 18 (3d8 + 5) bludgeoning damage.\nSwallow. The wakewyrm makes a bite attack against \na Large or smaller creature it is grappling, and if the \nattack hits the target is swallowed, and the grapple ends. \nThe swallowed target is blinded and restrained, it has \ntotal cover against attacks and other effects outside the \nwakewyrm, and it takes 11 (3d6) acid damage at the start \nof each of the wakewyrm\u2019s turns. If the wakewyrm takes 18 \nor more points of damage from a creature inside of it, the \nwakewyrm must succeed on a DC 15 Constitution saving \nthrow at the end of that turn or regurgitate all swallowed \ncreatures, which fall prone in a space within 10 feet of the \nwakewyrm. If the wakewyrm dies, a swallowed creature \nis no longer restrained by it, and it can escape from the \ncorpse using 20 feet of movement. After death, internal \ngasses keep the wakewyrm\u2019s body afloat for several hours, \nbefore it begins to sink gradually to a watery grave.\n189\nAppendix A | Bestiary",
+    "abilities": {
+      "STR": {
+        "score": 20,
+        "mod": "+5"
+      },
+      "DEX": {
+        "score": 14,
+        "mod": "+2"
+      },
+      "CON": {
+        "score": 18,
+        "mod": "+4"
+      },
+      "INT": {
+        "score": 3,
+        "mod": "-4"
+      },
+      "WIS": {
+        "score": 12,
+        "mod": "+1"
+      },
+      "CHA": {
+        "score": 3,
+        "mod": "-4"
+      }
+    }
+  }
+]

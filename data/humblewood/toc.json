@@ -1,0 +1,1185 @@
+[
+  {
+    "index": 0,
+    "level": 2,
+    "title": "Credits",
+    "start_page": 6,
+    "end_page": 6
+  },
+  {
+    "index": 1,
+    "level": 2,
+    "title": "Contents",
+    "start_page": 7,
+    "end_page": 7
+  },
+  {
+    "index": 2,
+    "level": 2,
+    "title": "Foreword",
+    "start_page": 8,
+    "end_page": 8
+  },
+  {
+    "index": 3,
+    "level": 2,
+    "title": "Preface",
+    "start_page": 9,
+    "end_page": 9
+  },
+  {
+    "index": 4,
+    "level": 2,
+    "title": "Introduction",
+    "start_page": 10,
+    "end_page": 11
+  },
+  {
+    "index": 5,
+    "level": 2,
+    "title": "Welcome to the Wood",
+    "start_page": 12,
+    "end_page": 55
+  },
+  {
+    "index": 6,
+    "level": 3,
+    "title": "The Humblefolk",
+    "start_page": 13,
+    "end_page": 13
+  },
+  {
+    "index": 7,
+    "level": 3,
+    "title": "Corvum",
+    "start_page": 14,
+    "end_page": 15
+  },
+  {
+    "index": 8,
+    "level": 3,
+    "title": "Gallus",
+    "start_page": 16,
+    "end_page": 17
+  },
+  {
+    "index": 9,
+    "level": 3,
+    "title": "Luma",
+    "start_page": 18,
+    "end_page": 19
+  },
+  {
+    "index": 10,
+    "level": 3,
+    "title": "Raptor",
+    "start_page": 20,
+    "end_page": 21
+  },
+  {
+    "index": 11,
+    "level": 3,
+    "title": "Strig",
+    "start_page": 22,
+    "end_page": 23
+  },
+  {
+    "index": 12,
+    "level": 3,
+    "title": "Cervan",
+    "start_page": 24,
+    "end_page": 25
+  },
+  {
+    "index": 13,
+    "level": 3,
+    "title": "Hedge",
+    "start_page": 26,
+    "end_page": 28
+  },
+  {
+    "index": 14,
+    "level": 3,
+    "title": "Jerbeen",
+    "start_page": 29,
+    "end_page": 29
+  },
+  {
+    "index": 15,
+    "level": 3,
+    "title": "Mapach",
+    "start_page": 30,
+    "end_page": 31
+  },
+  {
+    "index": 16,
+    "level": 3,
+    "title": "Vulpin",
+    "start_page": 32,
+    "end_page": 33
+  },
+  {
+    "index": 17,
+    "level": 3,
+    "title": "Characters In the Wood",
+    "start_page": 34,
+    "end_page": 34
+  },
+  {
+    "index": 18,
+    "level": 3,
+    "title": "Character Details",
+    "start_page": 34,
+    "end_page": 35
+  },
+  {
+    "index": 19,
+    "level": 3,
+    "title": "Languages of the Wood",
+    "start_page": 36,
+    "end_page": 37
+  },
+  {
+    "index": 20,
+    "level": 3,
+    "title": "New Class Options",
+    "start_page": 38,
+    "end_page": 44
+  },
+  {
+    "index": 21,
+    "level": 4,
+    "title": "Bard",
+    "start_page": 38,
+    "end_page": 40
+  },
+  {
+    "index": 22,
+    "level": 4,
+    "title": "Cleric",
+    "start_page": 41,
+    "end_page": 42
+  },
+  {
+    "index": 23,
+    "level": 4,
+    "title": "Fighter",
+    "start_page": 43,
+    "end_page": 44
+  },
+  {
+    "index": 24,
+    "level": 3,
+    "title": "New Backgrounds",
+    "start_page": 45,
+    "end_page": 48
+  },
+  {
+    "index": 25,
+    "level": 3,
+    "title": "New Feats",
+    "start_page": 49,
+    "end_page": 50
+  },
+  {
+    "index": 26,
+    "level": 3,
+    "title": "Spell Descriptions",
+    "start_page": 51,
+    "end_page": 55
+  },
+  {
+    "index": 27,
+    "level": 2,
+    "title": "Religion in the Wood",
+    "start_page": 56,
+    "end_page": 69
+  },
+  {
+    "index": 28,
+    "level": 3,
+    "title": "Ardea",
+    "start_page": 58,
+    "end_page": 58
+  },
+  {
+    "index": 29,
+    "level": 3,
+    "title": "Tyton",
+    "start_page": 59,
+    "end_page": 59
+  },
+  {
+    "index": 30,
+    "level": 3,
+    "title": "Altus",
+    "start_page": 60,
+    "end_page": 60
+  },
+  {
+    "index": 31,
+    "level": 3,
+    "title": "Clhuran",
+    "start_page": 61,
+    "end_page": 61
+  },
+  {
+    "index": 32,
+    "level": 3,
+    "title": "Gesme",
+    "start_page": 62,
+    "end_page": 62
+  },
+  {
+    "index": 33,
+    "level": 3,
+    "title": "Hanera",
+    "start_page": 63,
+    "end_page": 63
+  },
+  {
+    "index": 34,
+    "level": 3,
+    "title": "Reya",
+    "start_page": 64,
+    "end_page": 64
+  },
+  {
+    "index": 35,
+    "level": 3,
+    "title": "Cairith",
+    "start_page": 65,
+    "end_page": 65
+  },
+  {
+    "index": 36,
+    "level": 3,
+    "title": "Gaspard",
+    "start_page": 66,
+    "end_page": 66
+  },
+  {
+    "index": 37,
+    "level": 3,
+    "title": "Hath",
+    "start_page": 67,
+    "end_page": 67
+  },
+  {
+    "index": 38,
+    "level": 3,
+    "title": "Henwin",
+    "start_page": 68,
+    "end_page": 68
+  },
+  {
+    "index": 39,
+    "level": 3,
+    "title": "Kren",
+    "start_page": 69,
+    "end_page": 69
+  },
+  {
+    "index": 40,
+    "level": 2,
+    "title": "Tales of the Amaranthine",
+    "start_page": 70,
+    "end_page": 77
+  },
+  {
+    "index": 41,
+    "level": 2,
+    "title": "Traversing the Wood",
+    "start_page": 78,
+    "end_page": 85
+  },
+  {
+    "index": 42,
+    "level": 3,
+    "title": "Alderheart",
+    "start_page": 78,
+    "end_page": 79
+  },
+  {
+    "index": 43,
+    "level": 3,
+    "title": "Ashbarrow",
+    "start_page": 80,
+    "end_page": 80
+  },
+  {
+    "index": 44,
+    "level": 3,
+    "title": "The Avium",
+    "start_page": 80,
+    "end_page": 80
+  },
+  {
+    "index": 45,
+    "level": 3,
+    "title": "Brackenmill",
+    "start_page": 81,
+    "end_page": 81
+  },
+  {
+    "index": 46,
+    "level": 3,
+    "title": "The Crest",
+    "start_page": 81,
+    "end_page": 81
+  },
+  {
+    "index": 47,
+    "level": 3,
+    "title": "Marshview",
+    "start_page": 81,
+    "end_page": 81
+  },
+  {
+    "index": 48,
+    "level": 3,
+    "title": "Meadowfen",
+    "start_page": 81,
+    "end_page": 82
+  },
+  {
+    "index": 49,
+    "level": 3,
+    "title": "Mokk Fields",
+    "start_page": 83,
+    "end_page": 83
+  },
+  {
+    "index": 50,
+    "level": 3,
+    "title": "Saltar\u2019s Port",
+    "start_page": 83,
+    "end_page": 83
+  },
+  {
+    "index": 51,
+    "level": 3,
+    "title": "Scorched Grove",
+    "start_page": 83,
+    "end_page": 83
+  },
+  {
+    "index": 52,
+    "level": 3,
+    "title": "Talongrip Coast",
+    "start_page": 84,
+    "end_page": 84
+  },
+  {
+    "index": 53,
+    "level": 3,
+    "title": "Winnowing Reach",
+    "start_page": 84,
+    "end_page": 85
+  },
+  {
+    "index": 54,
+    "level": 2,
+    "title": "Adventure in the Wood",
+    "start_page": 86,
+    "end_page": 178
+  },
+  {
+    "index": 55,
+    "level": 3,
+    "title": "Overview",
+    "start_page": 87,
+    "end_page": 87
+  },
+  {
+    "index": 56,
+    "level": 3,
+    "title": "Part 1: The Adventure Begins",
+    "start_page": 88,
+    "end_page": 102
+  },
+  {
+    "index": 57,
+    "level": 4,
+    "title": "Sleepy Meadowfen",
+    "start_page": 88,
+    "end_page": 90
+  },
+  {
+    "index": 58,
+    "level": 4,
+    "title": "Winnowing Reach",
+    "start_page": 91,
+    "end_page": 92
+  },
+  {
+    "index": 59,
+    "level": 4,
+    "title": "The Missing Researcher",
+    "start_page": 93,
+    "end_page": 93
+  },
+  {
+    "index": 60,
+    "level": 4,
+    "title": "The Mokkden Caverns",
+    "start_page": 93,
+    "end_page": 96
+  },
+  {
+    "index": 61,
+    "level": 4,
+    "title": "Returning to the Reach",
+    "start_page": 97,
+    "end_page": 97
+  },
+  {
+    "index": 62,
+    "level": 4,
+    "title": "The Swamp Witch",
+    "start_page": 97,
+    "end_page": 100
+  },
+  {
+    "index": 63,
+    "level": 4,
+    "title": "A Witch\u2019s Debt",
+    "start_page": 101,
+    "end_page": 101
+  },
+  {
+    "index": 64,
+    "level": 4,
+    "title": "Leaving the Reach",
+    "start_page": 102,
+    "end_page": 102
+  },
+  {
+    "index": 65,
+    "level": 3,
+    "title": "Part 2: The Bandit Menace",
+    "start_page": 103,
+    "end_page": 124
+  },
+  {
+    "index": 66,
+    "level": 4,
+    "title": "A Rough Road Ahead",
+    "start_page": 103,
+    "end_page": 103
+  },
+  {
+    "index": 67,
+    "level": 4,
+    "title": "The Great Tree City",
+    "start_page": 104,
+    "end_page": 107
+  },
+  {
+    "index": 68,
+    "level": 4,
+    "title": "Eliza\u2019s Emporium",
+    "start_page": 108,
+    "end_page": 108
+  },
+  {
+    "index": 69,
+    "level": 4,
+    "title": "The Birdfolk Council",
+    "start_page": 109,
+    "end_page": 110
+  },
+  {
+    "index": 70,
+    "level": 4,
+    "title": "Bandits Attack",
+    "start_page": 111,
+    "end_page": 111
+  },
+  {
+    "index": 71,
+    "level": 4,
+    "title": "Taking the Fight to Them",
+    "start_page": 112,
+    "end_page": 114
+  },
+  {
+    "index": 72,
+    "level": 4,
+    "title": "The Coming Storm",
+    "start_page": 115,
+    "end_page": 115
+  },
+  {
+    "index": 73,
+    "level": 4,
+    "title": "Approaching the \nBandit Stronghold",
+    "start_page": 116,
+    "end_page": 116
+  },
+  {
+    "index": 74,
+    "level": 4,
+    "title": "The Bandit Stronghold",
+    "start_page": 116,
+    "end_page": 116
+  },
+  {
+    "index": 75,
+    "level": 4,
+    "title": "The Courtyard",
+    "start_page": 117,
+    "end_page": 118
+  },
+  {
+    "index": 76,
+    "level": 4,
+    "title": "The Barracks",
+    "start_page": 119,
+    "end_page": 119
+  },
+  {
+    "index": 77,
+    "level": 4,
+    "title": "The Storeroom",
+    "start_page": 119,
+    "end_page": 119
+  },
+  {
+    "index": 78,
+    "level": 4,
+    "title": "The Prison",
+    "start_page": 119,
+    "end_page": 119
+  },
+  {
+    "index": 79,
+    "level": 4,
+    "title": "The Inner Keep",
+    "start_page": 120,
+    "end_page": 121
+  },
+  {
+    "index": 80,
+    "level": 4,
+    "title": "The Bandit Leader",
+    "start_page": 122,
+    "end_page": 123
+  },
+  {
+    "index": 81,
+    "level": 4,
+    "title": "What the Future May Hold",
+    "start_page": 124,
+    "end_page": 124
+  },
+  {
+    "index": 82,
+    "level": 3,
+    "title": "Part 3: An Urgent Summons",
+    "start_page": 125,
+    "end_page": 133
+  },
+  {
+    "index": 83,
+    "level": 4,
+    "title": "The Tenders",
+    "start_page": 125,
+    "end_page": 125
+  },
+  {
+    "index": 84,
+    "level": 4,
+    "title": "Return to Alderheart",
+    "start_page": 126,
+    "end_page": 126
+  },
+  {
+    "index": 85,
+    "level": 4,
+    "title": "Trouble With Tenders",
+    "start_page": 126,
+    "end_page": 126
+  },
+  {
+    "index": 86,
+    "level": 4,
+    "title": "An Emergency Session",
+    "start_page": 127,
+    "end_page": 127
+  },
+  {
+    "index": 87,
+    "level": 4,
+    "title": "The Scorched Grove",
+    "start_page": 128,
+    "end_page": 128
+  },
+  {
+    "index": 88,
+    "level": 4,
+    "title": "Approaching the Grove",
+    "start_page": 128,
+    "end_page": 130
+  },
+  {
+    "index": 89,
+    "level": 4,
+    "title": "Reaching the Grove",
+    "start_page": 131,
+    "end_page": 131
+  },
+  {
+    "index": 90,
+    "level": 4,
+    "title": "Ashsnake Attack",
+    "start_page": 131,
+    "end_page": 131
+  },
+  {
+    "index": 91,
+    "level": 4,
+    "title": "Outrunning the Fire",
+    "start_page": 132,
+    "end_page": 132
+  },
+  {
+    "index": 92,
+    "level": 4,
+    "title": "Flee to Alderheart",
+    "start_page": 133,
+    "end_page": 133
+  },
+  {
+    "index": 93,
+    "level": 3,
+    "title": "Part 4: Mysteries of the Avium",
+    "start_page": 134,
+    "end_page": 154
+  },
+  {
+    "index": 94,
+    "level": 4,
+    "title": "After the Escape",
+    "start_page": 134,
+    "end_page": 135
+  },
+  {
+    "index": 95,
+    "level": 4,
+    "title": "The Ancient Forest",
+    "start_page": 136,
+    "end_page": 136
+  },
+  {
+    "index": 96,
+    "level": 4,
+    "title": "The Avium",
+    "start_page": 137,
+    "end_page": 138
+  },
+  {
+    "index": 97,
+    "level": 4,
+    "title": "Exploring the Avium",
+    "start_page": 139,
+    "end_page": 140
+  },
+  {
+    "index": 98,
+    "level": 4,
+    "title": "Into the Library",
+    "start_page": 141,
+    "end_page": 143
+  },
+  {
+    "index": 99,
+    "level": 4,
+    "title": "Shadows Fall",
+    "start_page": 144,
+    "end_page": 144
+  },
+  {
+    "index": 100,
+    "level": 4,
+    "title": "Mysterious Circumstances",
+    "start_page": 145,
+    "end_page": 146
+  },
+  {
+    "index": 101,
+    "level": 4,
+    "title": "Putting the Pieces Together",
+    "start_page": 147,
+    "end_page": 147
+  },
+  {
+    "index": 102,
+    "level": 4,
+    "title": "The Necromancer",
+    "start_page": 147,
+    "end_page": 147
+  },
+  {
+    "index": 103,
+    "level": 4,
+    "title": "Odwald\u2019s Trap",
+    "start_page": 148,
+    "end_page": 148
+  },
+  {
+    "index": 104,
+    "level": 4,
+    "title": "The Secret Door",
+    "start_page": 149,
+    "end_page": 149
+  },
+  {
+    "index": 105,
+    "level": 4,
+    "title": "The Study Room",
+    "start_page": 150,
+    "end_page": 150
+  },
+  {
+    "index": 106,
+    "level": 4,
+    "title": "The Old Classroom",
+    "start_page": 151,
+    "end_page": 152
+  },
+  {
+    "index": 107,
+    "level": 4,
+    "title": "The Secret Laboratory",
+    "start_page": 153,
+    "end_page": 153
+  },
+  {
+    "index": 108,
+    "level": 4,
+    "title": "Developments",
+    "start_page": 154,
+    "end_page": 154
+  },
+  {
+    "index": 109,
+    "level": 3,
+    "title": "Part 5: Of Fate and Flame",
+    "start_page": 155,
+    "end_page": 178
+  },
+  {
+    "index": 110,
+    "level": 4,
+    "title": "Odwald\u2019s Fate",
+    "start_page": 155,
+    "end_page": 157
+  },
+  {
+    "index": 111,
+    "level": 4,
+    "title": "Finding the Necromancer",
+    "start_page": 158,
+    "end_page": 162
+  },
+  {
+    "index": 112,
+    "level": 4,
+    "title": "Susan the Seer",
+    "start_page": 163,
+    "end_page": 163
+  },
+  {
+    "index": 113,
+    "level": 4,
+    "title": "The Crucible of Fire",
+    "start_page": 164,
+    "end_page": 168
+  },
+  {
+    "index": 114,
+    "level": 4,
+    "title": "The Final Summons",
+    "start_page": 169,
+    "end_page": 170
+  },
+  {
+    "index": 115,
+    "level": 4,
+    "title": "The Chase",
+    "start_page": 171,
+    "end_page": 173
+  },
+  {
+    "index": 116,
+    "level": 4,
+    "title": "Facing the Aspect",
+    "start_page": 174,
+    "end_page": 175
+  },
+  {
+    "index": 117,
+    "level": 4,
+    "title": "Epilogue",
+    "start_page": 176,
+    "end_page": 178
+  },
+  {
+    "index": 118,
+    "level": 2,
+    "title": "Appendix A: Bestiary",
+    "start_page": 179,
+    "end_page": 191
+  },
+  {
+    "index": 119,
+    "level": 3,
+    "title": "Ashsnake",
+    "start_page": 179,
+    "end_page": 180
+  },
+  {
+    "index": 120,
+    "level": 3,
+    "title": "Aspect of Fire",
+    "start_page": 181,
+    "end_page": 181
+  },
+  {
+    "index": 121,
+    "level": 3,
+    "title": "Birdfolk Skeleton",
+    "start_page": 181,
+    "end_page": 181
+  },
+  {
+    "index": 122,
+    "level": 3,
+    "title": "Cobblefright",
+    "start_page": 182,
+    "end_page": 183
+  },
+  {
+    "index": 123,
+    "level": 3,
+    "title": "Emberbat",
+    "start_page": 184,
+    "end_page": 184
+  },
+  {
+    "index": 124,
+    "level": 3,
+    "title": "Swarm of Bats",
+    "start_page": 184,
+    "end_page": 184
+  },
+  {
+    "index": 125,
+    "level": 3,
+    "title": "Forest Prowler",
+    "start_page": 185,
+    "end_page": 185
+  },
+  {
+    "index": 126,
+    "level": 3,
+    "title": "Lesser Demon",
+    "start_page": 186,
+    "end_page": 186
+  },
+  {
+    "index": 127,
+    "level": 3,
+    "title": "Mountain Lion",
+    "start_page": 187,
+    "end_page": 187
+  },
+  {
+    "index": 128,
+    "level": 3,
+    "title": "Caustic Slime",
+    "start_page": 188,
+    "end_page": 188
+  },
+  {
+    "index": 129,
+    "level": 3,
+    "title": "Shifting Slime",
+    "start_page": 189,
+    "end_page": 189
+  },
+  {
+    "index": 130,
+    "level": 3,
+    "title": "Sticky Slime",
+    "start_page": 190,
+    "end_page": 190
+  },
+  {
+    "index": 131,
+    "level": 3,
+    "title": "Wakewyrm",
+    "start_page": 191,
+    "end_page": 191
+  },
+  {
+    "index": 132,
+    "level": 2,
+    "title": "Appendix B: Nonplayer Characters",
+    "start_page": 192,
+    "end_page": 211
+  },
+  {
+    "index": 133,
+    "level": 3,
+    "title": "Birdfolk Dockmaster",
+    "start_page": 192,
+    "end_page": 192
+  },
+  {
+    "index": 134,
+    "level": 3,
+    "title": "Birdfolk Farmer",
+    "start_page": 193,
+    "end_page": 193
+  },
+  {
+    "index": 135,
+    "level": 3,
+    "title": "Birdfolk Guard",
+    "start_page": 193,
+    "end_page": 193
+  },
+  {
+    "index": 136,
+    "level": 3,
+    "title": "Birdfolk Militia",
+    "start_page": 194,
+    "end_page": 194
+  },
+  {
+    "index": 137,
+    "level": 3,
+    "title": "Cevan Bandit General",
+    "start_page": 195,
+    "end_page": 195
+  },
+  {
+    "index": 138,
+    "level": 3,
+    "title": "Cervan Priest",
+    "start_page": 196,
+    "end_page": 196
+  },
+  {
+    "index": 139,
+    "level": 3,
+    "title": "Corvum Assassin",
+    "start_page": 197,
+    "end_page": 197
+  },
+  {
+    "index": 140,
+    "level": 3,
+    "title": "Corvum Diviner",
+    "start_page": 197,
+    "end_page": 197
+  },
+  {
+    "index": 141,
+    "level": 3,
+    "title": "Corvum Necromancer",
+    "start_page": 198,
+    "end_page": 198
+  },
+  {
+    "index": 142,
+    "level": 3,
+    "title": "Gallus Druid",
+    "start_page": 199,
+    "end_page": 199
+  },
+  {
+    "index": 143,
+    "level": 3,
+    "title": "Gallus Monk",
+    "start_page": 199,
+    "end_page": 199
+  },
+  {
+    "index": 144,
+    "level": 3,
+    "title": "Gallus Necromancer",
+    "start_page": 200,
+    "end_page": 200
+  },
+  {
+    "index": 145,
+    "level": 3,
+    "title": "Hedge Bard",
+    "start_page": 201,
+    "end_page": 201
+  },
+  {
+    "index": 146,
+    "level": 3,
+    "title": "Hedge Witch",
+    "start_page": 201,
+    "end_page": 201
+  },
+  {
+    "index": 147,
+    "level": 3,
+    "title": "Jerbeen Thief",
+    "start_page": 202,
+    "end_page": 202
+  },
+  {
+    "index": 148,
+    "level": 3,
+    "title": "Jerbeen Swashbuckler",
+    "start_page": 202,
+    "end_page": 202
+  },
+  {
+    "index": 149,
+    "level": 3,
+    "title": "Luma Cleric of Ardea",
+    "start_page": 203,
+    "end_page": 203
+  },
+  {
+    "index": 150,
+    "level": 3,
+    "title": "Luma Wizard",
+    "start_page": 203,
+    "end_page": 203
+  },
+  {
+    "index": 151,
+    "level": 3,
+    "title": "Mapach Bandit",
+    "start_page": 204,
+    "end_page": 204
+  },
+  {
+    "index": 152,
+    "level": 3,
+    "title": "Mapach Brute",
+    "start_page": 204,
+    "end_page": 204
+  },
+  {
+    "index": 153,
+    "level": 3,
+    "title": "Mapach Tinkerer",
+    "start_page": 205,
+    "end_page": 205
+  },
+  {
+    "index": 154,
+    "level": 3,
+    "title": "Oakheart",
+    "start_page": 206,
+    "end_page": 206
+  },
+  {
+    "index": 155,
+    "level": 3,
+    "title": "Raptor Explorer",
+    "start_page": 206,
+    "end_page": 206
+  },
+  {
+    "index": 156,
+    "level": 3,
+    "title": "Raptor Ranger",
+    "start_page": 207,
+    "end_page": 207
+  },
+  {
+    "index": 157,
+    "level": 3,
+    "title": "Strig Knight",
+    "start_page": 207,
+    "end_page": 207
+  },
+  {
+    "index": 158,
+    "level": 3,
+    "title": "Strig Tracker",
+    "start_page": 208,
+    "end_page": 208
+  },
+  {
+    "index": 159,
+    "level": 3,
+    "title": "Havel of the Autumn Moon",
+    "start_page": 209,
+    "end_page": 209
+  },
+  {
+    "index": 160,
+    "level": 3,
+    "title": "Tevor of the Spring Path",
+    "start_page": 210,
+    "end_page": 210
+  },
+  {
+    "index": 161,
+    "level": 3,
+    "title": "Vulpin Captain",
+    "start_page": 210,
+    "end_page": 210
+  },
+  {
+    "index": 162,
+    "level": 3,
+    "title": "Vulpin Priest of Kren",
+    "start_page": 211,
+    "end_page": 211
+  },
+  {
+    "index": 163,
+    "level": 2,
+    "title": "Appendix C: Creating NPCs",
+    "start_page": 212,
+    "end_page": 214
+  },
+  {
+    "index": 164,
+    "level": 2,
+    "title": "Appendix D: New Magic Items",
+    "start_page": 215,
+    "end_page": 216
+  },
+  {
+    "index": 165,
+    "level": 2,
+    "title": "Appendix E: Random Encounters",
+    "start_page": 217,
+    "end_page": 219
+  },
+  {
+    "index": 166,
+    "level": 2,
+    "title": "Appendix F: What did They Find?",
+    "start_page": 220,
+    "end_page": 220
+  },
+  {
+    "index": 167,
+    "level": 2,
+    "title": "Index",
+    "start_page": 221,
+    "end_page": 225
+  },
+  {
+    "index": 168,
+    "level": 2,
+    "title": "License",
+    "start_page": 226,
+    "end_page": 226
+  }
+]
