@@ -112,3 +112,103 @@ def prompt_block(session: CampaignSession) -> str:
             f"In combat: {comp['combat_notes']} Attitude toward party: {state['attitude']:+d}. Memories: {mem}."
         )
     return "\n".join(lines)
+
+
+def _hero_level() -> int:
+    """Return the highest spawned hero level from engine_bridge.ENTITY_SOURCES (default 1)."""
+    levels = [
+        int(src.get("level") or 1)
+        for src in engine_bridge.ENTITY_SOURCES.values()
+        if src.get("kind") == "hero"
+    ]
+    return max(levels) if levels else 1
+
+
+def party_balance(
+    session: CampaignSession,
+    knowledge: Optional[HumblewoodKnowledge] = None,
+) -> Dict[str, Any]:
+    """Estimate effective party strength relative to a standard 4-PC book encounter."""
+    hero_level = _hero_level()
+    comp_entries: List[Dict[str, Any]] = []
+    total_companion_cr = 0.0
+    companion_pc_equiv = 0.0
+
+    for cid in session.companions:
+        comp = get_companion(cid)
+        if not comp:
+            continue
+        cr_val = 0.0
+        if knowledge is not None:
+            creature = knowledge.get_creature(comp["statblock"])
+            if creature and creature.get("cr_value") is not None:
+                cr_val = float(creature["cr_value"])
+        total_companion_cr += cr_val
+        companion_pc_equiv += max(0.5, cr_val)
+        comp_entries.append(
+            {
+                "id": comp["id"],
+                "name": comp["name"],
+                "cr": cr_val,
+            }
+        )
+
+    equivalent_pcs = round(1.0 + companion_pc_equiv, 2)
+    raw_mult = equivalent_pcs / 4.0
+    encounter_multiplier = round(max(0.5, min(2.0, raw_mult)), 2)
+
+    if equivalent_pcs <= 2.0:
+        tier = "underpowered"
+        guidance = (
+            "Scale book encounters DOWN: fewer enemies (roughly half) or lower HP/CR "
+            "so a solo/small party isn't overwhelmed."
+        )
+    elif equivalent_pcs <= 4.75:
+        tier = "balanced"
+        guidance = "Run book encounters close to standard strength (minor tweaks only)."
+    elif equivalent_pcs <= 6.5:
+        tier = "strong"
+        guidance = (
+            "Scale book encounters UP: add 1-2 extra enemies or bump key enemy HP by ~25% "
+            "so fights stay tense."
+        )
+    else:
+        tier = "overpowered"
+        guidance = (
+            "Scale book encounters UP significantly: add 2+ enemies, add a tougher leader, "
+            "or bump enemy HP by ~40-50%."
+        )
+
+    return {
+        "hero_level": hero_level,
+        "companion_count": len(comp_entries),
+        "companions": comp_entries,
+        "total_companion_cr": round(total_companion_cr, 2),
+        "equivalent_pcs": equivalent_pcs,
+        "encounter_multiplier": encounter_multiplier,
+        "tier": tier,
+        "guidance": guidance,
+    }
+
+
+def balance_prompt_block(
+    session: CampaignSession,
+    knowledge: Optional[HumblewoodKnowledge] = None,
+) -> str:
+    """Concise system-prompt block telling the DM how to scale encounters to the party."""
+    b = party_balance(session, knowledge)
+    comp_summary = (
+        ", ".join(f"{c['name']} (CR {c['cr']:g})" for c in b["companions"])
+        if b["companions"]
+        else "none"
+    )
+    return (
+        "\n\nENCOUNTER BALANCING (compare to standard 4-PC Humblewood book encounters):\n"
+        f"- Hero level: {b['hero_level']} | Companions ({b['companion_count']}): {comp_summary}\n"
+        f"- Effective party size: ~{b['equivalent_pcs']:g} PC equivalents "
+        f"(multiplier ~{b['encounter_multiplier']}x, tier: {b['tier']})\n"
+        f"- Adjustment rule: {b['guidance']}\n"
+        "- Adjust enemy counts or starting HP via `adjust_entity_hp` / `spawn_creature` "
+        "without announcing the math to the player."
+    )
+

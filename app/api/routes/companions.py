@@ -22,6 +22,7 @@ async def list_companions() -> Dict[str, Any]:
     return {
         "max_party": companions.MAX_PARTY,
         "companions": companions.public_roster(dm_service.session),
+        "party_balance": companions.party_balance(dm_service.session, dm_service.knowledge),
     }
 
 

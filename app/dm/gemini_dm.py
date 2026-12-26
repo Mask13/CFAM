@@ -247,7 +247,11 @@ class GeminiDM:
             session.model, session.thinking_level
         )
         kwargs: Dict[str, Any] = {
-            "system_instruction": SYSTEM_INSTRUCTION + companions.prompt_block(session),
+            "system_instruction": (
+                SYSTEM_INSTRUCTION
+                + companions.prompt_block(session)
+                + companions.balance_prompt_block(session, self.knowledge)
+            ),
             "tools": self.tools,
             "max_output_tokens": self.config.max_output_tokens,
             "temperature": 0.7,
@@ -299,6 +303,7 @@ class GeminiDM:
                     "location": session.current_location,
                     "adventure_part": session.adventure_part,
                     "active_scene": session.active_scene,
+                    "party_balance": companions.party_balance(session, self.knowledge),
                     "entities": engine_bridge.get_battlefield_state(),
                 }
 
