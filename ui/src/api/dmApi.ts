@@ -208,3 +208,33 @@ export const dismissCompanion = async (companion: string) => {
   const { data } = await axios.post(`${API_BASE_URL}/companions/dismiss`, { companion });
   return data;
 };
+
+export interface SaveSummary {
+  slug: string;
+  name: string;
+  saved_at: string;
+  location: string;
+  adventure_part: number;
+  turns: number;
+  companions: string[];
+}
+
+export const fetchSaves = async (): Promise<SaveSummary[]> => {
+  const { data } = await axios.get(`${API_BASE_URL}/dm/saves`);
+  return data.saves;
+};
+
+export const saveCampaign = async (name: string): Promise<SaveSummary> => {
+  const { data } = await axios.post(`${API_BASE_URL}/dm/saves`, { name });
+  return data;
+};
+
+export const loadCampaign = async (slug: string) => {
+  const { data } = await axios.post(`${API_BASE_URL}/dm/saves/load`, { slug });
+  return data;
+};
+
+export const deleteCampaignSave = async (slug: string) => {
+  const { data } = await axios.delete(`${API_BASE_URL}/dm/saves/${slug}`);
+  return data;
+};

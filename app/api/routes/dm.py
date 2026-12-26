@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.dm import engine_bridge
+from app.dm import engine_bridge, saves
 from app.dm.config import DMConfig, SUPPORTED_MODELS
 from app.dm.gemini_dm import GeminiDM
 from app.dm.knowledge import HumblewoodKnowledge
@@ -205,3 +205,45 @@ async def chat_with_dm(req: DMChatRequest) -> Dict[str, Any]:
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Gemini DM error: {exc}") from exc
+
+
+class SaveRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=60)
+
+
+class LoadRequest(BaseModel):
+    slug: str
+
+
+@router.get("/saves")
+async def list_campaign_saves() -> Dict[str, Any]:
+    return {"saves": saves.list_saves()}
+
+
+@router.post("/saves")
+async def save_campaign(req: SaveRequest) -> Dict[str, Any]:
+    return saves.save_campaign(dm_service.session, req.name)
+
+
+@router.post("/saves/load")
+async def load_campaign(req: LoadRequest) -> Dict[str, Any]:
+    try:
+        dm_service.session = saves.load_campaign(
+            req.slug,
+            dm_service.knowledge,
+            dm_service.session,
+            max_history=dm_service.config.max_history_messages,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    data = dm_service.session.to_public_dict()
+    data["configured"] = dm_service.is_configured()
+    data["entities"] = engine_bridge.get_battlefield_state()
+    return data
+
+
+@router.delete("/saves/{slug}")
+async def delete_campaign_save(slug: str) -> Dict[str, Any]:
+    if not saves.delete_save(slug):
+        raise HTTPException(status_code=404, detail="Save not found")
+    return {"deleted": slug}

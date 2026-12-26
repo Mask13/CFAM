@@ -116,6 +116,7 @@ def remove_entity(uuid_str: str) -> bool:
     ent = find_entity(uuid_str) if uuid_str else None
     if not ent:
         return False
+    ENTITY_SOURCES.pop(str(ent.uuid), None)
     Entity._entity_registry.pop(ent.uuid, None)
     at_pos = Entity._entity_by_position.get(ent.position, [])
     if ent in at_pos:
@@ -123,7 +124,54 @@ def remove_entity(uuid_str: str) -> bool:
     return True
 
 
+# uuid -> recipe used to rebuild the entity when loading a saved campaign
+ENTITY_SOURCES: Dict[str, Dict[str, Any]] = {}
+
+
+def export_entities() -> List[Dict[str, Any]]:
+    """Serialize every entity we know how to rebuild (recipe + position + damage)."""
+    rows: List[Dict[str, Any]] = []
+    for ent in Entity.get_all_entities():
+        recipe = ENTITY_SOURCES.get(str(ent.uuid))
+        if not recipe:
+            continue
+        rows.append(
+            {
+                "old_uuid": str(ent.uuid),
+                "recipe": recipe,
+                "position": list(ent.position),
+                "damage_taken": int(ent.health.damage_taken),
+            }
+        )
+    return rows
+
+
+def restore_entities(knowledge: HumblewoodKnowledge, rows: List[Dict[str, Any]]) -> Dict[str, str]:
+    """Rebuild saved entities from scratch; returns {old_uuid: new_uuid}."""
+    clear_all_entities()
+    mapping: Dict[str, str] = {}
+    for row in rows:
+        r = row["recipe"]
+        pos = tuple(row["position"])
+        if r["kind"] == "hero":
+            info = create_humblewood_hero(
+                knowledge, r["name"], race=r["race"], role_class=r["class"],
+                level=r["level"], position=pos,
+            )
+        else:
+            info = spawn_humblewood_creature(
+                knowledge, r["statblock"], display_name=r["name"], position=pos,
+                sprite_name=r.get("sprite"),
+            )
+        ent = find_entity(info["uuid"])
+        if ent is not None:
+            ent.health.damage_taken = int(row.get("damage_taken", 0))
+        mapping[row["old_uuid"]] = info["uuid"]
+    return mapping
+
+
 def clear_all_entities() -> None:
+    ENTITY_SOURCES.clear()
     Entity._entity_registry.clear()
     Entity._entity_by_position.clear()
 
@@ -352,6 +400,12 @@ def spawn_humblewood_creature(
         sprite_name=chosen_sprite,
         weapon=weapon,
     )
+    ENTITY_SOURCES[str(entity.uuid)] = {
+        "kind": "creature",
+        "statblock": creature["name"],
+        "name": final_name,
+        "sprite": chosen_sprite,
+    }
     return {
         "uuid": str(entity.uuid),
         "name": entity.name,
@@ -421,6 +475,13 @@ def create_humblewood_hero(
         sprite_name="deep_elf_fighter_new.png",
         weapon=weapon,
     )
+    ENTITY_SOURCES[str(entity.uuid)] = {
+        "kind": "hero",
+        "name": entity.name,
+        "race": race,
+        "class": role_class,
+        "level": level,
+    }
     return {
         "uuid": str(entity.uuid),
         "name": entity.name,

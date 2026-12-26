@@ -30,12 +30,19 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CloseIcon from '@mui/icons-material/Close';
 import KeyIcon from '@mui/icons-material/Key';
 import SendIcon from '@mui/icons-material/Send';
+import SaveIcon from '@mui/icons-material/Save';
+import DeleteIcon from '@mui/icons-material/Delete';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
 import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import { useSnapshot } from 'valtio';
 
 import {
+  SaveSummary,
+  fetchSaves,
+  saveCampaign,
+  loadCampaign,
+  deleteCampaignSave,
   Companion,
   fetchCompanions,
   recruitCompanion,
@@ -252,10 +259,53 @@ const DMChatDrawer: React.FC = () => {
   const [spawnY, setSpawnY] = React.useState(10);
 
   // API key popover
+  const [saveAnchor, setSaveAnchor] = React.useState<HTMLElement | null>(null);
+  const [saves, setSaves] = React.useState<SaveSummary[]>([]);
+  const [saveName, setSaveName] = React.useState('');
+  const [saveMsg, setSaveMsg] = React.useState<string | null>(null);
+  const refreshSaves = React.useCallback(async () => {
+    try {
+      setSaves(await fetchSaves());
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [keyAnchor, setKeyAnchor] = React.useState<HTMLElement | null>(null);
   const [apiKeyDraft, setApiKeyDraft] = React.useState('');
 
   const bottomRef = React.useRef<HTMLDivElement | null>(null);
+
+  const handleSave = async () => {
+    const name = saveName.trim();
+    if (!name) return;
+    try {
+      const r = await saveCampaign(name);
+      setSaveMsg(`Saved "${r.name}"`);
+      await refreshSaves();
+    } catch {
+      setSaveMsg('Save failed');
+    }
+  };
+  const handleLoad = async (slug: string) => {
+    try {
+      stopSpeaking();
+      const sess = await loadCampaign(slug);
+      setMessages(sess.messages || []);
+      if (sess.active_scene) setActiveScene(sess.active_scene);
+      setActiveGif(sess.active_spell_gif || null);
+      setStatus((prev) => (prev ? { ...prev, usage: sess.usage, model: sess.model } : prev));
+      await loadCompanions();
+      await refreshBattlemap();
+      setSaveMsg('Campaign loaded');
+      setSaveAnchor(null);
+    } catch {
+      setSaveMsg('Load failed');
+    }
+  };
+  const handleDeleteSave = async (slug: string) => {
+    await deleteCampaignSave(slug);
+    await refreshSaves();
+  };
 
   const refreshBattlemap = React.useCallback(async () => {
     try {
@@ -523,6 +573,18 @@ const DMChatDrawer: React.FC = () => {
                     onClick={toggleAutoNarrate}
                   >
                     <RecordVoiceOverIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title="Save / Load campaign">
+                  <IconButton
+                    size="small"
+                    onClick={(e) => {
+                      setSaveAnchor(e.currentTarget);
+                      setSaveMsg(null);
+                      void refreshSaves();
+                    }}
+                  >
+                    <SaveIcon fontSize="small" />
                   </IconButton>
                 </Tooltip>
               </Box>
@@ -968,6 +1030,68 @@ const DMChatDrawer: React.FC = () => {
           </Paper>
         )}
       </Box>
+
+      {/* Save / Load Popover */}
+      <Popover
+        open={Boolean(saveAnchor)}
+        anchorEl={saveAnchor}
+        onClose={() => setSaveAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Box sx={{ p: 2, width: 320 }}>
+          <Typography variant="subtitle2" sx={{ mb: 1 }}>
+            Save campaign
+          </Typography>
+          <Stack direction="row" spacing={1}>
+            <TextField
+              size="small"
+              fullWidth
+              placeholder="Save name"
+              value={saveName}
+              onChange={(e) => setSaveName(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleSave()}
+            />
+            <Button variant="contained" size="small" onClick={handleSave} disabled={!saveName.trim()}>
+              Save
+            </Button>
+          </Stack>
+          {saveMsg && (
+            <Typography variant="caption" color="success.light" display="block" sx={{ mt: 0.5 }}>
+              {saveMsg}
+            </Typography>
+          )}
+          <Divider sx={{ my: 1.5 }} />
+          <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
+            Load campaign
+          </Typography>
+          {saves.length === 0 && (
+            <Typography variant="caption" color="text.secondary">
+              No saves yet.
+            </Typography>
+          )}
+          <Stack spacing={0.75} sx={{ maxHeight: 260, overflowY: 'auto' }}>
+            {saves.map((sv) => (
+              <Paper key={sv.slug} variant="outlined" sx={{ p: 0.75, display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" noWrap fontWeight={600}>
+                    {sv.name}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" noWrap display="block">
+                    {sv.location} · Part {sv.adventure_part} · {sv.turns} turns ·{' '}
+                    {new Date(sv.saved_at).toLocaleString()}
+                  </Typography>
+                </Box>
+                <Button size="small" onClick={() => handleLoad(sv.slug)}>
+                  Load
+                </Button>
+                <IconButton size="small" onClick={() => handleDeleteSave(sv.slug)}>
+                  <DeleteIcon fontSize="small" />
+                </IconButton>
+              </Paper>
+            ))}
+          </Stack>
+        </Box>
+      </Popover>
 
       {/* API Key Popover */}
       <Popover

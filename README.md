@@ -706,6 +706,11 @@ Remember these key principles:
 5. Clean registration ensures proper cleanup
 
 By mastering these patterns, you can create arbitrarily complex game mechanics that accurately model D&D's rich interactions.
+## Saving and loading campaigns
+
+Click the **Save** icon in the DM chat header to name and save your campaign, or load/delete an earlier one. A save captures the transcript, current location and scene, your hero, companions (with their memories and attitude), and every creature on the battlemap with its current HP. Saves are JSON files in `data/saves/` (git-ignored). After loading, the DM continues from the last ~24 messages of the story.
+
+
 ## NPC companions
 
 Open the **Party** tab in the DM drawer to recruit up to 3 companions:
