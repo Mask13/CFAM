@@ -8,7 +8,7 @@ from typing import Any, Callable, Dict, List, Optional
 from google import genai
 from google.genai import types
 
-from app.dm import companions, engine_bridge
+from app.dm import companions, engine_bridge, journal
 from app.dm.config import DMConfig
 from app.dm.knowledge import HumblewoodKnowledge
 from app.dm.session import CampaignSession
@@ -247,7 +247,7 @@ class GeminiDM:
             session.model, session.thinking_level
         )
         kwargs: Dict[str, Any] = {
-            "system_instruction": SYSTEM_INSTRUCTION + companions.prompt_block(session),
+            "system_instruction": SYSTEM_INSTRUCTION + journal.prompt_block(session) + companions.prompt_block(session),
             "tools": self.tools,
             "max_output_tokens": self.config.max_output_tokens,
             "temperature": 0.7,
@@ -460,6 +460,13 @@ class GeminiDM:
         session.usage["turns"] += 1
         session.add_message("assistant", reply_text, tool_events=tool_events)
         session.trim_history(self.config.max_history_messages)
+
+        # Roll new events into the campaign journal (cheap model; never breaks the chat).
+        if journal.needs_update(session, self.config.journal_every_turns):
+            try:
+                journal.update_journal(client, session, self.config.journal_model)
+            except Exception:
+                pass
 
         return {
             "reply": reply_text,

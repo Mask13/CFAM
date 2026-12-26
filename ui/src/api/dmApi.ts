@@ -238,3 +238,25 @@ export const deleteCampaignSave = async (slug: string) => {
   const { data } = await axios.delete(`${API_BASE_URL}/dm/saves/${slug}`);
   return data;
 };
+
+export interface JournalState {
+  journal: string;
+  pending_turns: number;
+  every_turns: number;
+  model: string;
+}
+
+export const fetchJournal = async (): Promise<JournalState> => {
+  const { data } = await axios.get(`${API_BASE_URL}/dm/journal`);
+  return data;
+};
+
+export const saveJournal = async (journal: string): Promise<JournalState> => {
+  const { data } = await axios.put(`${API_BASE_URL}/dm/journal`, { journal });
+  return data;
+};
+
+export const refreshJournal = async (): Promise<JournalState> => {
+  const { data } = await axios.post(`${API_BASE_URL}/dm/journal/refresh`);
+  return data;
+};

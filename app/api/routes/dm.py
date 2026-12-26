@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.dm import engine_bridge, saves
+from app.dm import engine_bridge, journal, saves
 from app.dm.config import DMConfig, SUPPORTED_MODELS
 from app.dm.gemini_dm import GeminiDM
 from app.dm.knowledge import HumblewoodKnowledge
@@ -198,11 +198,16 @@ async def chat_with_dm(req: DMChatRequest) -> Dict[str, Any]:
         dm_service.session.model = req.model.strip()
 
     try:
-        return dm_service.dm.chat(
+        result = dm_service.dm.chat(
             session=dm_service.session,
             user_message=req.message.strip(),
             api_key_override=dm_service._runtime_api_key,
         )
+        try:  # autosave so a restart never loses the story/journal (load "autosave")
+            saves.save_campaign(dm_service.session, "autosave")
+        except Exception:
+            pass
+        return result
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Gemini DM error: {exc}") from exc
 
@@ -247,3 +252,43 @@ async def delete_campaign_save(slug: str) -> Dict[str, Any]:
     if not saves.delete_save(slug):
         raise HTTPException(status_code=404, detail="Save not found")
     return {"deleted": slug}
+
+
+class JournalUpdateRequest(BaseModel):
+    journal: str = Field(default="", max_length=journal.MAX_JOURNAL_CHARS)
+
+
+def _journal_payload() -> Dict[str, Any]:
+    s = dm_service.session
+    return {
+        "journal": s.journal,
+        "pending_turns": journal.pending_turns(s),
+        "every_turns": dm_service.config.journal_every_turns,
+        "model": dm_service.config.journal_model,
+    }
+
+
+@router.get("/journal")
+async def get_journal() -> Dict[str, Any]:
+    return _journal_payload()
+
+
+@router.put("/journal")
+async def put_journal(req: JournalUpdateRequest) -> Dict[str, Any]:
+    """Let the player hand-edit the journal (it is the DM's long-term memory)."""
+    dm_service.session.journal = req.journal.strip()
+    journal.write_md(dm_service.session)
+    return _journal_payload()
+
+
+@router.post("/journal/refresh")
+async def refresh_journal() -> Dict[str, Any]:
+    if not dm_service.is_configured():
+        raise HTTPException(status_code=400, detail="GEMINI_API_KEY is not configured.")
+    s = dm_service.session
+    client = dm_service.dm.client_factory(dm_service.get_api_key())
+    try:
+        journal.update_journal(client, s, dm_service.config.journal_model)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Journal update failed: {exc}") from exc
+    return _journal_payload()

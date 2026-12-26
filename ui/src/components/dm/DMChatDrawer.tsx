@@ -38,6 +38,10 @@ import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import { useSnapshot } from 'valtio';
 
 import {
+  JournalState,
+  fetchJournal,
+  saveJournal,
+  refreshJournal,
   SaveSummary,
   fetchSaves,
   saveCampaign,
@@ -259,6 +263,19 @@ const DMChatDrawer: React.FC = () => {
   const [spawnY, setSpawnY] = React.useState(10);
 
   // API key popover
+  const [journalState, setJournalState] = React.useState<JournalState | null>(null);
+  const [journalText, setJournalText] = React.useState('');
+  const [journalBusy, setJournalBusy] = React.useState(false);
+  const [journalMsg, setJournalMsg] = React.useState<string | null>(null);
+  const loadJournal = React.useCallback(async () => {
+    try {
+      const j = await fetchJournal();
+      setJournalState(j);
+      setJournalText(j.journal);
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [saveAnchor, setSaveAnchor] = React.useState<HTMLElement | null>(null);
   const [saves, setSaves] = React.useState<SaveSummary[]>([]);
   const [saveName, setSaveName] = React.useState('');
@@ -274,6 +291,10 @@ const DMChatDrawer: React.FC = () => {
   const [apiKeyDraft, setApiKeyDraft] = React.useState('');
 
   const bottomRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    if (tab === 3) void loadJournal();
+  }, [tab, loadJournal]);
 
   const handleSave = async () => {
     const name = saveName.trim();
@@ -295,6 +316,7 @@ const DMChatDrawer: React.FC = () => {
       setActiveGif(sess.active_spell_gif || null);
       setStatus((prev) => (prev ? { ...prev, usage: sess.usage, model: sess.model } : prev));
       await loadCompanions();
+      await loadJournal();
       await refreshBattlemap();
       setSaveMsg('Campaign loaded');
       setSaveAnchor(null);
@@ -647,8 +669,73 @@ const DMChatDrawer: React.FC = () => {
               <Tab label="DM Chat" sx={{ minHeight: 38, py: 0.5 }} />
               <Tab label="Visuals & Spawn" sx={{ minHeight: 38, py: 0.5 }} />
               <Tab label="Party" sx={{ minHeight: 38, py: 0.5 }} />
+              <Tab label="Journal" sx={{ minHeight: 38, py: 0.5 }} />
             </Tabs>
 
+            {tab === 3 ? (
+              <Box sx={{ p: 1.5, display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
+                <Typography variant="caption" color="text.secondary">
+                  Rolling campaign memory the DM reads every turn (updated every{' '}
+                  {journalState?.every_turns ?? 4} turns by {journalState?.model ?? 'a cheap model'};
+                  {` ${journalState?.pending_turns ?? 0} turns pending`}). Edit it freely: it is the DM's
+                  long-term baseline and is stored in your saves.
+                </Typography>
+                <TextField
+                  multiline
+                  fullWidth
+                  value={journalText}
+                  onChange={(e) => setJournalText(e.target.value)}
+                  placeholder="The journal fills in as you play..."
+                  sx={{ my: 1, flex: 1, overflow: 'auto', '& textarea': { fontSize: 12, fontFamily: 'monospace' } }}
+                />
+                {journalMsg && (
+                  <Typography variant="caption" color="success.light">
+                    {journalMsg}
+                  </Typography>
+                )}
+                <Stack direction="row" spacing={1}>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    disabled={journalBusy}
+                    onClick={async () => {
+                      setJournalBusy(true);
+                      try {
+                        setJournalState(await saveJournal(journalText));
+                        setJournalMsg('Journal saved');
+                      } finally {
+                        setJournalBusy(false);
+                      }
+                    }}
+                  >
+                    Save edits
+                  </Button>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    disabled={journalBusy || !status?.configured}
+                    onClick={async () => {
+                      setJournalBusy(true);
+                      setJournalMsg(null);
+                      try {
+                        const j = await refreshJournal();
+                        setJournalState(j);
+                        setJournalText(j.journal);
+                        setJournalMsg('Journal updated from recent turns');
+                      } catch (err: unknown) {
+                        const d = (err as { response?: { data?: { detail?: string } } })?.response
+                          ?.data?.detail;
+                        setJournalMsg(d || 'Update failed');
+                      } finally {
+                        setJournalBusy(false);
+                      }
+                    }}
+                  >
+                    Update now
+                  </Button>
+                </Stack>
+              </Box>
+            ) : null}
             {tab === 2 ? (
               <Box sx={{ p: 1.5, overflowY: 'auto', flex: 1 }}>
                 <Typography variant="caption" color="text.secondary">

@@ -34,6 +34,9 @@ class CampaignSession:
     adventure_part: int = 1
     active_scene: Dict[str, Any] = field(default_factory=lambda: dict(DEFAULT_SCENE))
     active_spell_gif: Optional[Dict[str, Any]] = None
+    # Rolling bullet-point markdown baseline of the campaign (see app/dm/journal.py)
+    journal: str = ""
+    journal_cursor: int = 0  # index into `messages` already folded into the journal
     # companion id -> {entity_uuid, attitude, notes}
     companions: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     messages: List[Dict[str, Any]] = field(default_factory=list)
@@ -100,6 +103,8 @@ class CampaignSession:
             "active_scene": dict(self.active_scene),
             "active_spell_gif": dict(self.active_spell_gif) if self.active_spell_gif else None,
             "companions": {k: dict(v) for k, v in self.companions.items()},
+            "journal": self.journal,
+            "journal_cursor": self.journal_cursor,
             "messages": list(self.messages),
             "usage": dict(self.usage),
         }

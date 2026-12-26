@@ -54,6 +54,12 @@ class DMConfig:
     max_history_messages: int = field(
         default_factory=lambda: int(os.getenv("GEMINI_MAX_HISTORY_MESSAGES", "24"))
     )
+    journal_model: str = field(
+        default_factory=lambda: os.getenv("JOURNAL_MODEL", "gemini-3.5-flash-lite")
+    )
+    journal_every_turns: int = field(
+        default_factory=lambda: int(os.getenv("JOURNAL_EVERY_TURNS", "4"))
+    )
     max_tool_rounds: int = 6
 
     def resolve_api_key(self, override_key: Optional[str] = None) -> Optional[str]:

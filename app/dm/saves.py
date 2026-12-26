@@ -116,6 +116,8 @@ def load_campaign(
         active_scene=d.get("active_scene") or current.active_scene,
         active_spell_gif=d.get("active_spell_gif"),
         companions=companions,
+        journal=d.get("journal", ""),
+        journal_cursor=int(d.get("journal_cursor", 0)),
         messages=list(d.get("messages", [])),
         usage=dict(d.get("usage", current.usage)),
     )
