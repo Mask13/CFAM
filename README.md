@@ -706,3 +706,12 @@ Remember these key principles:
 5. Clean registration ensures proper cleanup
 
 By mastering these patterns, you can create arbitrarily complex game mechanics that accurately model D&D's rich interactions.
+## Voice narration (local, offline)
+
+The DM's replies can be read aloud by a local [Piper](https://github.com/OHF-Voice/piper1-gpl) voice running on the machine hosting the app (no cloud TTS, no extra API cost).
+
+- Click the speaker icon under any DM message to hear it, or toggle the **Record Voice** icon in the chat header to auto-narrate every reply.
+- The first time you speak, the voice model (~60 MB) is downloaded to `data/voices/`; after that it works fully offline.
+- Change the voice with `TTS_VOICE` in `.env` (`en_GB-alan-medium` default, `en_GB-alba-medium`, `en_US-ryan-medium`, `en_US-amy-medium`).
+- If Piper isn't installed, the app falls back to your browser's built-in voice. Install with `pip install piper-tts` (already in `requirements.txt`).
+

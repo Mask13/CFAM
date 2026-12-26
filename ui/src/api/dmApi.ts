@@ -153,3 +153,28 @@ export const spawnHumblewoodCreature = async (payload: {
   const { data } = await axios.post(`${API_BASE_URL}/humblewood/spawn`, payload);
   return data;
 };
+
+export interface TTSStatus {
+  available: boolean;
+  default_voice: string;
+  voices: { id: string; label: string; downloaded: boolean }[];
+}
+
+export const fetchTTSStatus = async (): Promise<TTSStatus> => {
+  const { data } = await axios.get(`${API_BASE_URL}/tts/status`);
+  return data;
+};
+
+/** Returns a WAV blob synthesized locally by Piper. */
+export const synthesizeSpeech = async (
+  text: string,
+  voice?: string,
+  speed = 1.0
+): Promise<Blob> => {
+  const { data } = await axios.post(
+    `${API_BASE_URL}/tts/speak`,
+    { text, voice, speed },
+    { responseType: 'blob' }
+  );
+  return data;
+};

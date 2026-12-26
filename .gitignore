@@ -16,3 +16,4 @@ data/campaigns/
 /ui/public/assets/entities
 *.mp3
 /ui/public/assets/effects
+data/voices/

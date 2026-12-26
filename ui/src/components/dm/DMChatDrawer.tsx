@@ -30,9 +30,13 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CloseIcon from '@mui/icons-material/Close';
 import KeyIcon from '@mui/icons-material/Key';
 import SendIcon from '@mui/icons-material/Send';
+import VolumeUpIcon from '@mui/icons-material/VolumeUp';
+import StopCircleIcon from '@mui/icons-material/StopCircle';
+import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import { useSnapshot } from 'valtio';
 
 import {
+  synthesizeSpeech,
   DMMessage,
   DMStatus,
   DMToolEvent,
@@ -114,6 +118,55 @@ export const DMChatDrawer: React.FC = () => {
 
   const [isOpen, setIsOpen] = React.useState(true);
   const [tab, setTab] = React.useState(0);
+  const [autoNarrate, setAutoNarrate] = React.useState<boolean>(
+    () => localStorage.getItem('cfam_auto_narrate') === '1'
+  );
+  const [speakingIdx, setSpeakingIdx] = React.useState<number | null>(null);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+  const stopSpeaking = React.useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    window.speechSynthesis?.cancel();
+    setSpeakingIdx(null);
+  }, []);
+
+  const speak = React.useCallback(
+    async (text: string, idx: number | null) => {
+      stopSpeaking();
+      setSpeakingIdx(idx);
+      try {
+        // Local Piper voice (offline); falls back to the browser voice.
+        const blob = await synthesizeSpeech(text);
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        audioRef.current = audio;
+        audio.onended = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingIdx(null);
+        };
+        await audio.play();
+      } catch {
+        if (window.speechSynthesis) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.onend = () => setSpeakingIdx(null);
+          window.speechSynthesis.speak(u);
+        } else {
+          setSpeakingIdx(null);
+        }
+      }
+    },
+    [stopSpeaking]
+  );
+
+  const toggleAutoNarrate = () => {
+    const next = !autoNarrate;
+    setAutoNarrate(next);
+    localStorage.setItem('cfam_auto_narrate', next ? '1' : '0');
+    if (!next) stopSpeaking();
+  };
   const [visualTab, setVisualTab] = React.useState(0);
 
   const [status, setStatus] = React.useState<DMStatus | null>(null);
@@ -274,6 +327,7 @@ export const DMChatDrawer: React.FC = () => {
           timestamp: new Date().toISOString(),
         },
       ]);
+      if (autoNarrate && res.reply) void speak(res.reply, null);
       if (res.active_scene) setActiveScene(res.active_scene);
       if (res.active_spell_gif) setActiveGif(res.active_spell_gif);
       setStatus((prev) => (prev ? { ...prev, usage: res.usage, model: res.model } : prev));
@@ -405,6 +459,15 @@ export const DMChatDrawer: React.FC = () => {
                     onClick={(e) => setKeyAnchor(e.currentTarget)}
                   >
                     <KeyIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title={autoNarrate ? 'Auto-narrate ON (local voice)' : 'Auto-narrate OFF'}>
+                  <IconButton
+                    size="small"
+                    color={autoNarrate ? 'success' : 'default'}
+                    onClick={toggleAutoNarrate}
+                  >
+                    <RecordVoiceOverIcon fontSize="small" />
                   </IconButton>
                 </Tooltip>
               </Box>
@@ -613,6 +676,20 @@ export const DMChatDrawer: React.FC = () => {
                         <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
                           {m.text}
                         </Typography>
+                        {m.role === 'assistant' && (
+                          <Tooltip title={speakingIdx === idx ? 'Stop' : 'Read aloud'}>
+                            <IconButton
+                              size="small"
+                              onClick={() => (speakingIdx === idx ? stopSpeaking() : speak(m.text, idx))}
+                            >
+                              {speakingIdx === idx ? (
+                                <StopCircleIcon fontSize="small" />
+                              ) : (
+                                <VolumeUpIcon fontSize="small" />
+                              )}
+                            </IconButton>
+                          </Tooltip>
+                        )}
                         <ToolActivityList events={m.tool_events} />
                       </Box>
                     ))}
