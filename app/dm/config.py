@@ -60,6 +60,9 @@ class DMConfig:
     journal_every_turns: int = field(
         default_factory=lambda: int(os.getenv("JOURNAL_EVERY_TURNS", "4"))
     )
+    journal_read_every_turns: int = field(
+        default_factory=lambda: int(os.getenv("JOURNAL_READ_EVERY_TURNS", "15"))
+    )
     max_tool_rounds: int = 6
 
     def resolve_api_key(self, override_key: Optional[str] = None) -> Optional[str]:

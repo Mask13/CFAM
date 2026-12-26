@@ -675,7 +675,7 @@ const DMChatDrawer: React.FC = () => {
             {tab === 3 ? (
               <Box sx={{ p: 1.5, display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
                 <Typography variant="caption" color="text.secondary">
-                  Rolling campaign memory the DM reads every turn (updated every{' '}
+                  Rolling campaign memory the DM reads at session start and every ~15 turns (updated every{' '}
                   {journalState?.every_turns ?? 4} turns by {journalState?.model ?? 'a cheap model'};
                   {` ${journalState?.pending_turns ?? 0} turns pending`}). Edit it freely: it is the DM's
                   long-term baseline and is stored in your saves.

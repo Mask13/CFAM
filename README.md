@@ -708,7 +708,7 @@ Remember these key principles:
 By mastering these patterns, you can create arbitrarily complex game mechanics that accurately model D&D's rich interactions.
 ## Campaign journal (long-term memory)
 
-On top of the last 24 chat messages, the app keeps a rolling **bullet-point markdown journal** (party, companions, story so far, NPCs, locations, open threads, inventory, promises/secrets). Every 4 turns a cheap model (`JOURNAL_MODEL`, default `gemini-3.5-flash-lite`; `JOURNAL_EVERY_TURNS` to change) folds the new events into it, and the journal is injected into the DM's prompt every turn, so older events are never forgotten. 
+On top of the last 24 chat messages, the app keeps a rolling **bullet-point markdown journal** (party, companions, story so far, NPCs, locations, open threads, inventory, promises/secrets). Every 4 turns a cheap model (`JOURNAL_MODEL`, default `gemini-3.5-flash-lite`; `JOURNAL_EVERY_TURNS` to change) folds the new events into it, and the DM re-reads it at the start of a session (new chat or loaded save) and then every 15 player turns (`JOURNAL_READ_EVERY_TURNS`), instead of on every message, to save tokens. 
 
 - View, edit, or force an update in the **Journal** tab. Your edits become the new baseline.
 - It is stored in campaign saves and also written to `data/journals/<session>.md`.

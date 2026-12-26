@@ -59,8 +59,9 @@ def prompt_block(session: CampaignSession) -> str:
     if not text:
         return ""
     return (
-        "\n\nCAMPAIGN JOURNAL (established canon from earlier sessions/turns; treat as your memory "
-        "and stay consistent with it; the recent chat below it is the newest information):\n" + text
+        "\n\n[CAMPAIGN JOURNAL — established canon from earlier in the campaign. Treat it as your memory "
+        "and stay consistent with it; never recite it to the player or reveal undiscovered secrets. "
+        "Recent chat is the newest information.]\n" + text + "\n[END JOURNAL]"
     )
 
 
@@ -110,3 +111,16 @@ def update_journal(client: Any, session: CampaignSession, model: str) -> bool:
     session.journal_cursor = len(session.messages)
     write_md(session)
     return True
+
+
+def user_turn_count(session: CampaignSession) -> int:
+    return sum(1 for m in session.messages if m.get("role") == "user")
+
+
+def should_inject(session: CampaignSession, read_every: int) -> bool:
+    """Show the DM the journal at the start of a session, then every ``read_every`` player turns."""
+    if not session.journal.strip():
+        return False
+    if session.journal_last_injected is None:
+        return True
+    return read_every > 0 and user_turn_count(session) - session.journal_last_injected >= read_every

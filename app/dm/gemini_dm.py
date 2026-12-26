@@ -247,7 +247,7 @@ class GeminiDM:
             session.model, session.thinking_level
         )
         kwargs: Dict[str, Any] = {
-            "system_instruction": SYSTEM_INSTRUCTION + journal.prompt_block(session) + companions.prompt_block(session),
+            "system_instruction": SYSTEM_INSTRUCTION + companions.prompt_block(session),
             "tools": self.tools,
             "max_output_tokens": self.config.max_output_tokens,
             "temperature": 0.7,
@@ -392,10 +392,17 @@ class GeminiDM:
         client = self.client_factory(api_key)
         session.add_message("user", user_message)
 
+        # The journal is only shown at the start of a session and then every N player turns
+        # (saves tokens); in between, the DM relies on the recent chat window.
+        model_text = user_message
+        if journal.should_inject(session, self.config.journal_read_every_turns):
+            model_text = journal.prompt_block(session).strip() + "\n\nPLAYER ACTION: " + user_message
+            session.journal_last_injected = journal.user_turn_count(session)
+
         # Append current user message
         user_content = types.Content(
             role="user",
-            parts=[types.Part.from_text(text=user_message)],
+            parts=[types.Part.from_text(text=model_text)],
         )
         session.gemini_contents.append(user_content)
         session.trim_history(self.config.max_history_messages)

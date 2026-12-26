@@ -36,6 +36,7 @@ class CampaignSession:
     active_spell_gif: Optional[Dict[str, Any]] = None
     # Rolling bullet-point markdown baseline of the campaign (see app/dm/journal.py)
     journal: str = ""
+    journal_last_injected: Optional[int] = None  # user-turn number when the DM last re-read it
     journal_cursor: int = 0  # index into `messages` already folded into the journal
     # companion id -> {entity_uuid, attitude, notes}
     companions: Dict[str, Dict[str, Any]] = field(default_factory=dict)
