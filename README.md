@@ -706,6 +706,26 @@ Remember these key principles:
 5. Clean registration ensures proper cleanup
 
 By mastering these patterns, you can create arbitrarily complex game mechanics that accurately model D&D's rich interactions.
+## NPC companions
+
+Open the **Party** tab in the DM drawer to recruit up to 3 companions:
+
+| Companion | Source stat block | Role |
+|---|---|---|
+| Havel of the Autumn Moon | Havel (canon, Part 3) | Tender / healer |
+| Tevor of the Spring Path | Tevor (canon, Part 3) | Nervous young Tender |
+| Dame Ysolde Thornwick* | Strig Knight | Frontline protector |
+| Quill Brindlefoot* | Jerbeen Swashbuckler | Skirmisher / scout |
+| Marrow Fiddlewick* | Hedge Bard | Bard / morale |
+
+\* Original campaign characters built on official Humblewood stat blocks.
+
+- Recruiting spawns the companion on the battlemap with the real stat block.
+- The DM (one Gemini call, no extra cost) voices them as `[Name]: "..."` lines, plays their combat turns with the dice tools, and records memories/attitude through an `update_companion` tool, so they remember the story.
+- With narration on, each companion speaks in their own local Piper voice.
+- Edit or add companions in `data/humblewood/companions.json`.
+
+
 ## Voice narration (local, offline)
 
 The DM's replies can be read aloud by a local [Piper](https://github.com/OHF-Voice/piper1-gpl) voice running on the machine hosting the app (no cloud TTS, no extra API cost).

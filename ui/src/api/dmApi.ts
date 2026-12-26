@@ -178,3 +178,33 @@ export const synthesizeSpeech = async (
   );
   return data;
 };
+
+export interface Companion {
+  id: string;
+  name: string;
+  race: string;
+  role: string;
+  canon: boolean;
+  voice: string;
+  join_part: number;
+  personality: string;
+  backstory: string;
+  recruited: boolean;
+  available: boolean;
+  state: { attitude: number; notes: string[] } | null;
+}
+
+export const fetchCompanions = async (): Promise<{ max_party: number; companions: Companion[] }> => {
+  const { data } = await axios.get(`${API_BASE_URL}/companions`);
+  return data;
+};
+
+export const recruitCompanion = async (companion: string) => {
+  const { data } = await axios.post(`${API_BASE_URL}/companions/recruit`, { companion });
+  return data;
+};
+
+export const dismissCompanion = async (companion: string) => {
+  const { data } = await axios.post(`${API_BASE_URL}/companions/dismiss`, { companion });
+  return data;
+};

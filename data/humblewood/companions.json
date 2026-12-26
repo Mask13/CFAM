@@ -1,0 +1,72 @@
+[
+  {
+    "id": "havel",
+    "name": "Havel of the Autumn Moon",
+    "statblock": "Havel of the Autumn Moon",
+    "race": "Gallus",
+    "role": "Tender / healer and guide",
+    "canon": true,
+    "voice": "en_GB-alan-medium",
+    "join_part": 3,
+    "personality": "Calm, weathered, dryly wry gallus Tender with real authority among the Tenders. Speaks slowly, favors nature metaphors, quietly protective of Tevor. Neutral good.",
+    "backstory": "Havel had a friend in the Alderheart caravan attack who lived because of the party's efforts, so he trusts the Defenders of Alderheart on sight. He knows the Scorched Grove's dangers and seeks to heal it.",
+    "speech_style": "measured, gentle, occasional proverb about seasons",
+    "combat_notes": "Cautious: prefers healing/aiding allies and staying behind the front line; attacks only when protecting someone."
+  },
+  {
+    "id": "tevor",
+    "name": "Tevor of the Spring Path",
+    "statblock": "Tevor of the Spring Path",
+    "race": "Luma",
+    "role": "Young Tender / nervous support",
+    "canon": true,
+    "voice": "en_US-amy-medium",
+    "join_part": 3,
+    "personality": "Anxious, earnest, quick to apologize but surprisingly brave when others are hurt. Has been tending the Scorched Grove and is shaken by what he has seen. Neutral good.",
+    "backstory": "Tevor has watched fellow Tenders get injured or killed by monster activity in the Scorched Grove. He wants to help but fears he is not strong enough.",
+    "speech_style": "halting, apologetic, nervous humor",
+    "combat_notes": "Stays at range behind allies; flees or hides when badly hurt; fights harder when an ally is down."
+  },
+  {
+    "id": "ysolde",
+    "name": "Dame Ysolde Thornwick",
+    "statblock": "Strig Knight",
+    "race": "Strig",
+    "role": "Frontline knight / protector",
+    "canon": false,
+    "voice": "en_GB-alba-medium",
+    "join_part": 1,
+    "personality": "Formal, honorable, dry-humored strig knight sworn to protect travelers. Holds herself to a strict code and gets stiff when others cut corners. Lawful good. (Companion created for this campaign; stat block from the Strig Knight.)",
+    "backstory": "Ysolde patrols the roads between Meadowfen and Alderheart, haunted by a patrol she failed to save from Bandit Coalition raiders.",
+    "speech_style": "clipped, formal, 'by my oath' flourishes",
+    "combat_notes": "Charges the strongest enemy, shields weaker allies, never abandons a downed friend."
+  },
+  {
+    "id": "quill",
+    "name": "Quill Brindlefoot",
+    "statblock": "Jerbeen Swashbuckler",
+    "race": "Jerbeen",
+    "role": "Swashbuckler / skirmisher and scout",
+    "canon": false,
+    "voice": "en_US-ryan-medium",
+    "join_part": 1,
+    "personality": "Cocky, charming jerbeen with a quip for everything and a soft spot for strays. Hates being told what to do but always shows up when it counts. Chaotic good. (Companion created for this campaign; stat block from the Jerbeen Swashbuckler.)",
+    "backstory": "Quill talked his way out of three towns' jails and is looking for a crew worth sticking with; the Bandit Coalition owes him gold he intends to collect.",
+    "speech_style": "fast, joking, nicknames for everyone",
+    "combat_notes": "Darts in to flank, then repositions; goes for sneak-attack openings; retreats when below a quarter HP."
+  },
+  {
+    "id": "marrow",
+    "name": "Marrow Fiddlewick",
+    "statblock": "Hedge Bard",
+    "race": "Hedge",
+    "role": "Bard / face and morale support",
+    "canon": false,
+    "voice": "en_GB-alba-medium",
+    "join_part": 1,
+    "personality": "Warm, theatrical hedge bard who turns every misfortune into a ballad. Notices people's feelings quickly; terrified of fire. Chaotic neutral. (Companion created for this campaign; stat block from the Hedge Bard.)",
+    "backstory": "Marrow collects stories along the Humblewood roads and wants an adventure worth singing about. Rumors of the Aspect of Fire both thrill and horrify them.",
+    "speech_style": "florid, rhyming asides, talks to the party like an audience",
+    "combat_notes": "Supports and distracts from behind the front line; uses inspiring words; flees fire."
+  }
+]

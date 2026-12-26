@@ -22,6 +22,7 @@ from app.api.routes.tiles import router as tiles_router
 from app.api.routes.dm import router as dm_router
 from app.api.routes.humblewood import router as humblewood_router
 from app.api.routes.tts import router as tts_router
+from app.api.routes.companions import router as companions_router
 
 # Create FastAPI application
 app = FastAPI(
@@ -52,6 +53,7 @@ app.include_router(tiles_router, prefix="/api")
 app.include_router(dm_router, prefix="/api")
 app.include_router(humblewood_router, prefix="/api")
 app.include_router(tts_router, prefix="/api")
+app.include_router(companions_router, prefix="/api")
 
 # Initialize test entities
 @app.on_event("startup")

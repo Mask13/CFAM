@@ -8,7 +8,7 @@ from typing import Any, Callable, Dict, List, Optional
 from google import genai
 from google.genai import types
 
-from app.dm import engine_bridge
+from app.dm import companions, engine_bridge
 from app.dm.config import DMConfig
 from app.dm.knowledge import HumblewoodKnowledge
 from app.dm.session import CampaignSession
@@ -151,6 +151,19 @@ def _build_tool_declarations() -> List[types.FunctionDeclaration]:
             ),
         ),
         types.FunctionDeclaration(
+            name="update_companion",
+            description="Record a memorable event in a party companion's memory and/or shift their attitude toward the party (-5..+5).",
+            parameters=types.Schema(
+                type=types.Type.OBJECT,
+                properties={
+                    "companion": types.Schema(type=types.Type.STRING, description="Companion name or id"),
+                    "note": types.Schema(type=types.Type.STRING, description="Short memory (under 200 chars)"),
+                    "attitude_delta": types.Schema(type=types.Type.INTEGER, description="Change in attitude, e.g. -1 or +2"),
+                },
+                required=["companion"],
+            ),
+        ),
+        types.FunctionDeclaration(
             name="set_scene_visual",
             description="Display a Humblewood region map, battlemap, or animated spell GIF in the player UI.",
             parameters=types.Schema(
@@ -234,7 +247,7 @@ class GeminiDM:
             session.model, session.thinking_level
         )
         kwargs: Dict[str, Any] = {
-            "system_instruction": SYSTEM_INSTRUCTION,
+            "system_instruction": SYSTEM_INSTRUCTION + companions.prompt_block(session),
             "tools": self.tools,
             "max_output_tokens": self.config.max_output_tokens,
             "temperature": 0.7,
@@ -333,6 +346,14 @@ class GeminiDM:
                     amount=int(args.get("amount", 0)),
                     mode=str(args.get("mode", "damage")),
                     damage_type=str(args.get("damage_type", "bludgeoning")),
+                )
+
+            if name == "update_companion":
+                return companions.update_memory(
+                    session,
+                    str(args.get("companion", "")),
+                    note=str(args.get("note", "")),
+                    attitude_delta=int(args.get("attitude_delta", 0) or 0),
                 )
 
             if name == "set_scene_visual":

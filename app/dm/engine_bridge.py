@@ -111,6 +111,18 @@ def find_entity(identifier: str) -> Optional[Entity]:
     return None
 
 
+def remove_entity(uuid_str: str) -> bool:
+    """Remove a single entity from the engine registries (e.g., a dismissed companion)."""
+    ent = find_entity(uuid_str) if uuid_str else None
+    if not ent:
+        return False
+    Entity._entity_registry.pop(ent.uuid, None)
+    at_pos = Entity._entity_by_position.get(ent.position, [])
+    if ent in at_pos:
+        at_pos.remove(ent)
+    return True
+
+
 def clear_all_entities() -> None:
     Entity._entity_registry.clear()
     Entity._entity_by_position.clear()

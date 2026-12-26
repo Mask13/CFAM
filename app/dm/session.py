@@ -34,6 +34,8 @@ class CampaignSession:
     adventure_part: int = 1
     active_scene: Dict[str, Any] = field(default_factory=lambda: dict(DEFAULT_SCENE))
     active_spell_gif: Optional[Dict[str, Any]] = None
+    # companion id -> {entity_uuid, attitude, notes}
+    companions: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     messages: List[Dict[str, Any]] = field(default_factory=list)
     # In-memory Gemini types.Content objects (preserves thought signatures across turns)
     gemini_contents: List[Any] = field(default_factory=list)
@@ -97,6 +99,7 @@ class CampaignSession:
             "adventure_part": self.adventure_part,
             "active_scene": dict(self.active_scene),
             "active_spell_gif": dict(self.active_spell_gif) if self.active_spell_gif else None,
+            "companions": {k: dict(v) for k, v in self.companions.items()},
             "messages": list(self.messages),
             "usage": dict(self.usage),
         }

@@ -36,6 +36,10 @@ import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import { useSnapshot } from 'valtio';
 
 import {
+  Companion,
+  fetchCompanions,
+  recruitCompanion,
+  dismissCompanion,
   synthesizeSpeech,
   DMMessage,
   DMStatus,
@@ -112,7 +116,20 @@ const ToolActivityList: React.FC<{ events: DMToolEvent[] }> = ({ events }) => {
   );
 };
 
-export const DMChatDrawer: React.FC = () => {
+const SPEAKER_RE = /^\[([^\]]+)\]:\s*(.*)$/;
+
+/** Split a DM reply into narration + companion lines, tagging each with a speaker. */
+function splitSpeakers(text: string): { speaker: string | null; text: string }[] {
+  const out: { speaker: string | null; text: string }[] = [];
+  for (const line of text.split('\n')) {
+    const m = line.match(SPEAKER_RE);
+    if (m) out.push({ speaker: m[1].trim(), text: m[2] });
+    else if (line.trim()) out.push({ speaker: null, text: line });
+  }
+  return out;
+}
+
+const DMChatDrawer: React.FC = () => {
   const eventQSnap = useSnapshot(eventQueueStore);
   const rightOffset = eventQSnap.isCollapsed ? EVENTQ_COLLAPSED_WIDTH : EVENTQ_OPEN_WIDTH;
 
@@ -121,10 +138,29 @@ export const DMChatDrawer: React.FC = () => {
   const [autoNarrate, setAutoNarrate] = React.useState<boolean>(
     () => localStorage.getItem('cfam_auto_narrate') === '1'
   );
+  const [companions, setCompanions] = React.useState<Companion[]>([]);
+  const [maxParty, setMaxParty] = React.useState(3);
+  const [partyError, setPartyError] = React.useState<string | null>(null);
+  const loadCompanions = React.useCallback(async () => {
+    try {
+      const r = await fetchCompanions();
+      setCompanions(r.companions);
+      setMaxParty(r.max_party);
+    } catch {
+      /* backend may be offline */
+    }
+  }, []);
+  React.useEffect(() => {
+    void loadCompanions();
+  }, [loadCompanions]);
+  const companionsRef = React.useRef<Companion[]>([]);
+  companionsRef.current = companions;
+  const speakTokenRef = React.useRef(0);
   const [speakingIdx, setSpeakingIdx] = React.useState<number | null>(null);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const stopSpeaking = React.useCallback(() => {
+    speakTokenRef.current += 1;
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current = null;
@@ -133,30 +169,49 @@ export const DMChatDrawer: React.FC = () => {
     setSpeakingIdx(null);
   }, []);
 
+  const playBlob = (blob: Blob) =>
+    new Promise<void>((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => {
+        URL.revokeObjectURL(url);
+        resolve();
+      };
+      audio.onerror = () => reject(new Error('playback failed'));
+      audio.play().catch(reject);
+    });
+
   const speak = React.useCallback(
     async (text: string, idx: number | null) => {
       stopSpeaking();
+      const token = speakTokenRef.current;
       setSpeakingIdx(idx);
+      // Each companion line is read in that companion's own voice.
+      const segments = splitSpeakers(text);
       try {
-        // Local Piper voice (offline); falls back to the browser voice.
-        const blob = await synthesizeSpeech(text);
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        audioRef.current = audio;
-        audio.onended = () => {
-          URL.revokeObjectURL(url);
-          setSpeakingIdx(null);
-        };
-        await audio.play();
+        for (const seg of segments) {
+          if (token !== speakTokenRef.current) return;
+          const comp = seg.speaker
+            ? companionsRef.current.find(
+                (c) =>
+                  c.name.toLowerCase() === seg.speaker!.toLowerCase() ||
+                  c.name.toLowerCase().startsWith(seg.speaker!.toLowerCase())
+              )
+            : undefined;
+          const blob = await synthesizeSpeech(seg.text, comp?.voice);
+          if (token !== speakTokenRef.current) return;
+          await playBlob(blob);
+        }
       } catch {
-        if (window.speechSynthesis) {
-          const u = new SpeechSynthesisUtterance(text);
+        if (token === speakTokenRef.current && window.speechSynthesis) {
+          const u = new SpeechSynthesisUtterance(text.replace(/\[[^\]]+\]:\s*/g, ''));
           u.onend = () => setSpeakingIdx(null);
           window.speechSynthesis.speak(u);
-        } else {
-          setSpeakingIdx(null);
+          return;
         }
       }
+      if (token === speakTokenRef.current) setSpeakingIdx(null);
     },
     [stopSpeaking]
   );
@@ -529,8 +584,68 @@ export const DMChatDrawer: React.FC = () => {
             >
               <Tab label="DM Chat" sx={{ minHeight: 38, py: 0.5 }} />
               <Tab label="Visuals & Spawn" sx={{ minHeight: 38, py: 0.5 }} />
+              <Tab label="Party" sx={{ minHeight: 38, py: 0.5 }} />
             </Tabs>
 
+            {tab === 2 ? (
+              <Box sx={{ p: 1.5, overflowY: 'auto', flex: 1 }}>
+                <Typography variant="caption" color="text.secondary">
+                  Companions ({companions.filter((c) => c.recruited).length}/{maxParty}). The DM voices
+                  them in chat, remembers what happens, and plays their combat turns.
+                </Typography>
+                {partyError && (
+                  <Alert severity="warning" sx={{ my: 1 }} onClose={() => setPartyError(null)}>
+                    {partyError}
+                  </Alert>
+                )}
+                <Stack spacing={1} sx={{ mt: 1 }}>
+                  {companions.map((c) => (
+                    <Paper key={c.id} variant="outlined" sx={{ p: 1 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Typography variant="subtitle2" sx={{ flex: 1 }}>
+                          {c.name}
+                        </Typography>
+                        <Chip size="small" label={`${c.race} · join pt ${c.join_part}`} />
+                      </Box>
+                      <Typography variant="caption" color="primary.light" display="block">
+                        {c.role}
+                        {c.canon ? '' : ' (campaign original)'}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" display="block" sx={{ my: 0.5 }}>
+                        {c.personality.split('. (Companion')[0]}
+                      </Typography>
+                      {c.recruited && c.state && (
+                        <Typography variant="caption" display="block" sx={{ mb: 0.5 }}>
+                          Attitude {c.state.attitude >= 0 ? '+' : ''}
+                          {c.state.attitude}
+                          {c.state.notes.length > 0 && ` · "${c.state.notes[c.state.notes.length - 1]}"`}
+                        </Typography>
+                      )}
+                      <Button
+                        size="small"
+                        variant={c.recruited ? 'outlined' : 'contained'}
+                        color={c.recruited ? 'warning' : 'primary'}
+                        onClick={async () => {
+                          try {
+                            setPartyError(null);
+                            if (c.recruited) await dismissCompanion(c.id);
+                            else await recruitCompanion(c.id);
+                            await loadCompanions();
+                            await refreshBattlemap();
+                          } catch (err: unknown) {
+                            const d = (err as { response?: { data?: { detail?: string } } })?.response
+                              ?.data?.detail;
+                            setPartyError(d || 'Could not update the party');
+                          }
+                        }}
+                      >
+                        {c.recruited ? 'Dismiss' : 'Recruit'}
+                      </Button>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Box>
+            ) : null}
             {tab === 0 ? (
               <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
                 {/* Active scene card */}
@@ -673,9 +788,27 @@ export const DMChatDrawer: React.FC = () => {
                         >
                           {m.role === 'user' ? 'Player' : 'Dungeon Master'}
                         </Typography>
-                        <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
-                          {m.text}
-                        </Typography>
+                        {m.role === 'assistant' ? (
+                          splitSpeakers(m.text).map((seg, k) =>
+                            seg.speaker ? (
+                              <Typography
+                                key={k}
+                                variant="body2"
+                                sx={{ pl: 1, my: 0.5, borderLeft: '3px solid #81c784' }}
+                              >
+                                <strong style={{ color: '#a5d6a7' }}>{seg.speaker}:</strong> {seg.text}
+                              </Typography>
+                            ) : (
+                              <Typography key={k} variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+                                {seg.text}
+                              </Typography>
+                            )
+                          )
+                        ) : (
+                          <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+                            {m.text}
+                          </Typography>
+                        )}
                         {m.role === 'assistant' && (
                           <Tooltip title={speakingIdx === idx ? 'Stop' : 'Read aloud'}>
                             <IconButton
@@ -743,7 +876,7 @@ export const DMChatDrawer: React.FC = () => {
                   </Stack>
                 </Box>
               </Box>
-            ) : (
+            ) : tab === 1 ? (
               <Box sx={{ flex: 1, overflowY: 'auto', p: 1.5 }}>
                 {/* Spawner */}
                 <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
@@ -831,7 +964,7 @@ export const DMChatDrawer: React.FC = () => {
                   ))}
                 </Box>
               </Box>
-            )}
+            ) : null}
           </Paper>
         )}
       </Box>
