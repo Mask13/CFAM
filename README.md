@@ -706,6 +706,24 @@ Remember these key principles:
 5. Clean registration ensures proper cleanup
 
 By mastering these patterns, you can create arbitrarily complex game mechanics that accurately model D&D's rich interactions.
+
+## Testing on Android (Termux)
+
+You can run the DM directly on an Android phone with no PC using **Termux** (install from [F-Droid](https://f-droid.org/packages/com.termux/), not the outdated Play Store build):
+
+```bash
+pkg update -y && pkg install -y git
+git clone https://github.com/Mask13/CFAM.git
+cd CFAM
+bash start_termux.sh
+```
+
+- Uses `requirements-mobile.txt` (skips `pymupdf`, `pillow`, and `piper-tts` so installs are lighter on Android). Voice narration falls back to your phone browser's built-in speech.
+- Builds `ui/dist` once and serves **both** the UI and API from `http://localhost:8000` (single process).
+- On a small screen, the DM drawer expands to full width automatically.
+- To let another device on the same Wi‑Fi connect, run `HOST=0.0.0.0 bash start_termux.sh` (or set `HOST=0.0.0.0` on Windows/PC).
+
+
 ## Campaign journal (long-term memory)
 
 On top of the last 24 chat messages, the app keeps a rolling **bullet-point markdown journal** (party, companions, story so far, NPCs, locations, open threads, inventory, promises/secrets). Every 4 turns a cheap model (`JOURNAL_MODEL`, default `gemini-3.5-flash-lite`; `JOURNAL_EVERY_TURNS` to change) folds the new events into it, and the DM re-reads it at the start of a session (new chat or loaded save) and then every 15 player turns (`JOURNAL_READ_EVERY_TURNS`), instead of on every message, to save tokens. 

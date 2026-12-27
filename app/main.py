@@ -31,7 +31,7 @@ app = FastAPI(
     version="0.2.0"
 )
 
-# Configure CORS middleware
+# Configure CORS middleware (localhost + common private LAN ranges for phone testing)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -39,7 +39,10 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
     ],
+    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -54,6 +57,25 @@ app.include_router(dm_router, prefix="/api")
 app.include_router(humblewood_router, prefix="/api")
 app.include_router(tts_router, prefix="/api")
 app.include_router(companions_router, prefix="/api")
+
+# Serve built React frontend from ui/dist when available (single-server / Termux mode)
+from pathlib import Path
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+
+_UI_DIST = Path(__file__).resolve().parent.parent / "ui" / "dist"
+if _UI_DIST.is_dir():
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        if full_path.startswith("api/") or full_path == "api":
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = (_UI_DIST / full_path).resolve()
+        if full_path and candidate.is_file() and _UI_DIST.resolve() in candidate.parents:
+            return FileResponse(candidate)
+        index_file = _UI_DIST / "index.html"
+        if index_file.is_file():
+            return FileResponse(index_file)
+        raise HTTPException(status_code=404, detail="UI build not found")
 
 # Initialize test entities
 @app.on_event("startup")

@@ -515,11 +515,12 @@ const DMChatDrawer: React.FC = () => {
         sx={{
           position: 'fixed',
           top: 64,
-          right: `${rightOffset}px`,
+          right: { xs: 0, sm: `${rightOffset}px` },
           height: 'calc(100vh - 64px)',
-          width: isOpen ? `${DRAWER_WIDTH}px` : '0px',
+          width: isOpen ? { xs: '100vw', sm: `${DRAWER_WIDTH}px` } : '0px',
+          maxWidth: '100vw',
           transition: 'right 0.3s ease-in-out, width 0.25s ease-in-out',
-          zIndex: 1150,
+          zIndex: { xs: 1300, sm: 1150 },
           display: 'flex',
         }}
       >

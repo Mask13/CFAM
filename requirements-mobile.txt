@@ -1,0 +1,9 @@
+# Lightweight runtime dependencies for running the DM server on Android (Termux)
+# or low-power devices without PDF ingestion (pymupdf/pillow) or local Piper TTS.
+pydantic
+fastapi
+uvicorn
+requests
+httpx
+google-genai>=1.56.0
+python-dotenv

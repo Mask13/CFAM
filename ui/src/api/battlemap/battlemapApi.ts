@@ -15,7 +15,7 @@ import { Position, EntitySummary } from '../../types/common';
 import { TileType } from '../../hooks/battlemap';
 
 // API base URL
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = '/api';
 
 // Common params for character fetching
 const DEFAULT_INCLUDE_PARAMS = {
