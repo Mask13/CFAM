@@ -514,11 +514,11 @@ const DMChatDrawer: React.FC = () => {
       <Box
         sx={{
           position: 'fixed',
-          top: 64,
+          top: { xs: 56, sm: 64 },
+          bottom: 0,
           right: { xs: 0, sm: `${rightOffset}px` },
-          height: 'calc(100vh - 64px)',
-          width: isOpen ? { xs: '100vw', sm: `${DRAWER_WIDTH}px` } : '0px',
-          maxWidth: '100vw',
+          left: { xs: isOpen ? 0 : 'auto', sm: 'auto' },
+          width: isOpen ? { xs: '100%', sm: `${DRAWER_WIDTH}px` } : '0px',
           transition: 'right 0.3s ease-in-out, width 0.25s ease-in-out',
           zIndex: { xs: 1300, sm: 1150 },
           display: 'flex',
@@ -533,7 +533,7 @@ const DMChatDrawer: React.FC = () => {
             top: '22%',
             width: 38,
             height: 92,
-            display: 'flex',
+            display: { xs: isOpen ? 'none' : 'flex', sm: 'flex' },
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
@@ -558,11 +558,11 @@ const DMChatDrawer: React.FC = () => {
           <Paper
             elevation={4}
             sx={{
-              width: DRAWER_WIDTH,
+              width: '100%',
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
-              borderLeft: 1,
+              borderLeft: { xs: 0, sm: 1 },
               borderColor: 'divider',
               bgcolor: '#0d0f12',
               overflow: 'hidden',
