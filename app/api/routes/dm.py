@@ -157,11 +157,16 @@ async def start_dm_session(req: DMStartSessionRequest) -> Dict[str, Any]:
             if hero_info
             else f"Begin Humblewood Adventure Part {req.adventure_part} in {req.location}."
         )
-        opening_result = dm_service.dm.chat(
-            session=session,
-            user_message=prompt,
-            api_key_override=dm_service._runtime_api_key,
-        )
+        try:
+            opening_result = dm_service.dm.chat(
+                session=session,
+                user_message=prompt,
+                api_key_override=dm_service._runtime_api_key,
+            )
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500, detail=f"Gemini DM error: {exc}"
+            ) from exc
     else:
         welcome = (
             f"Welcome to Humblewood! Campaign initialized for **Part {req.adventure_part}** "
